@@ -1,0 +1,1411 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb,mathtools}
+\usepackage{booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+
+\numberwithin{equation}{section}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\colR}{\mathrm{R}}
+\newcommand{\colB}{\mathrm{B}}
+\newcommand{\leandecl}[1]{\texttt{#1}}
+
+\title[Linear-Reciprocal Off-Diagonal Rado Numbers]{Exact Asymptotic Slopes and Sharp Bounds for\\Linear-Reciprocal Off-Diagonal Rado Numbers}
+
+\author{Shubham Milind Phal}
+\author{Gemini (Google DeepMind)}
+
+\subjclass[2020]{Primary 05D10; Secondary 11B75, 11D68.}
+\keywords{Off-diagonal Rado numbers, arithmetic Ramsey theory, unit fractions, Egyptian fractions, generalized Schur numbers.}
+
+\begin{document}
+
+\begin{abstract}
+For integers $k, \ell \ge 2$, let $\cL_k$ denote the linear equation
+$x_1 + \dots + x_k = y$ and let $\cU_\ell$ denote the unit-fraction equation
+$1/x_1 + \dots + 1/x_\ell = 1/y$ over the positive integers, with repetitions
+permitted, and let $f(\cL_k, \cU_\ell)$ be the least positive integer $n$ such
+that every two-coloring of $\{1, \dots, n\}$ with colors red and blue yields a
+red solution to $\cL_k$ or a blue solution to $\cU_\ell$. We resolve Open
+Problem~5.1 of Collier Gaiser and Mykyta Zavhorodko in the affirmative for
+every integer $k \ge 2$ by proving that $f(\cL_k, \cU_\ell) \le (k + 1)\ell$
+holds for all $\ell \ge L_0(k)$, where $L_0(2) = 270$, $L_0(3) = 50$,
+$L_0(k) = 4k^2 + 10$ for odd $k \ge 5$, and $L_0(k) = 2k^4$ for even $k \ge 4$.
+Sharpening the slope from $k + 1$ to the optimal constant $k$, we prove that
+$\lim_{\ell \to \infty} f(\cL_k, \cU_\ell)/\ell = k$ for every $k \ge 2$. When
+$k \ge 4$ and $\ell \ge L_0(k)$, we obtain the bounded-width sandwich
+$k\ell + k - 1 \le f(\cL_k, \cU_\ell) \le k\ell + 2k$, which narrows to
+$f(\cL_k, \cU_\ell) \in \{k\ell + k - 1, k\ell + k\}$ for all odd
+$\ell \ge L_0(k)$ (and for $k = 3$ and all odd $\ell \ge 23$). This determines
+$f(\cL_k, \cU_\ell)$ exactly on two infinite families for every $k \ge 3$,
+namely $f(\cL_k, \cU_\ell) = k\ell + k$ whenever $\ell$ is odd and
+$k\ell + k - 1$ is prime, and $f(\cL_k, \cU_\ell) = k\ell + k - 1$ whenever
+$\ell \equiv 1 \pmod{2k - 1}$. For $k \in \{2, 3\}$, coupled two-slope Egyptian
+decompositions closed by congruence shifts yield
+$f(\cL_2, \cU_\ell) \le \lfloor (2 + 1/(12t + 2))\ell \rfloor$ and
+$f(\cL_3, \cU_\ell) \le \lfloor (3 + 1/(12t + 7))\ell \rfloor$ for every
+integer $t \ge 0$ and all sufficiently large $\ell$. In the complementary
+regime $k > \ell \ge 3$, we also prove the universal lower bound
+$f(\cL_k, \cU_\ell) \ge 3k\ell$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{Background and problem statement}\label{subsec:bg}
+Throughout this paper, $\N_{+} = \{1, 2, 3, \dots\}$ denotes the positive
+integers, and $[a, b] = \{m \in \N_{+} : a \le m \le b\}$ denotes the discrete
+interval for $1 \le a \le b$. For integers $k, \ell \ge 2$, consider the
+$k$-term homogeneous linear equation
+\begin{equation}\label{eq:Lk}
+  x_1 + x_2 + \dots + x_k = y,
+\end{equation}
+denoted $\cL_k$, and the $\ell$-term unit-fraction equation
+\begin{equation}\label{eq:Ul}
+  \frac{1}{x_1} + \frac{1}{x_2} + \dots + \frac{1}{x_\ell} = \frac{1}{y},
+\end{equation}
+denoted $\cU_\ell$, where the variables range over $\N_{+}$ and are not
+required to be distinct. Given a two-coloring
+$c : [1, n] \to \{\colR, \colB\}$ with colors red ($\colR$) and blue ($\colB$),
+a solution $(x_1, \dots, x_k, y)$ of $\cL_k$ in $[1, n]$ is red if
+$c(x_1) = \dots = c(x_k) = c(y) = \colR$, and a solution
+$(x_1, \dots, x_\ell, y)$ of $\cU_\ell$ in $[1, n]$ is blue if
+$c(x_1) = \dots = c(x_\ell) = c(y) = \colB$. The off-diagonal Rado number
+$f(\cL_k, \cU_\ell)$ is the least positive integer $n$ such that every
+two-coloring of $[1, n]$ admits either a red solution to $\cL_k$ or a blue
+solution to $\cU_\ell$.
+
+Partition regularity of single linear equations over finitely colored positive
+integers goes back to Rado~\cite{Rado1933}; see Landman and
+Robertson~\cite{LandmanRobertson2014} for a comprehensive treatment of
+generalized Schur and off-diagonal Rado numbers. For the diagonal unit-fraction
+equation $\cU_2$, Erdos and Graham~\cite[p.~37]{ErdosGraham1980} asked whether
+every finite coloring of $\N_{+}$ contains a monochromatic solution, a question
+answered affirmatively and independently by Brown and
+Rodl~\cite{BrownRodl1991} and Lefmann~\cite{Lefmann1991} via divisor-inversion
+reduction to Rado's theorem. Myers and Parrish~\cite[p.~12]{MyersParrish2018}
+computed the two-color diagonal value $f(\cU_2, \cU_2) = 60$,
+Gaiser~\cite{Gaiser2024} established a cubic upper bound for the two-color
+diagonal Rado numbers of $\cU_k$ for all $k \ge 2$, and Gaiser and
+Ramezanpour~\cite{GaiserRamezanpour2026} proved the quadratic lower bound
+$f(\cU_k, \cU_k) \ge 3k^2$ for all $k \ge 3$ with equality whenever
+$k = 3 \cdot 2^m$ ($m \ge 1$). In the purely linear off-diagonal setting,
+Robertson and Schaal~\cite{RobertsonSchaal2001} determined
+$f(\cL_k, \cL_\ell)$ completely, proving in particular that
+$f(\cL_k, \cL_\ell) = k\ell + k - 1$ for all $3 \le k \le \ell$ (and
+$f(\cL_2, \cL_\ell) = 3\ell - 1$ for even $\ell \ge 2$ and $3\ell - 2$ for odd
+$\ell \ge 3$).
+
+In their December~2, 2026 preprint~\cite{GaiserZavhorodko2026}, Collier Gaiser
+and Mykyta Zavhorodko initiated the systematic study of the mixed and purely
+reciprocal off-diagonal Rado numbers $f(\cL_k, \cU_\ell)$ and
+$f(\cU_k, \cU_\ell)$ for all $k, \ell \ge 2$. They proved unconditional
+existence of both quantities for all $k, \ell \ge 2$~\cite[Corollary~2.3 and
+Theorem~2.6]{GaiserZavhorodko2026}, showed that
+$f(\cU_k, \cU_\ell) = f(\cL_k, \cU_\ell) = k\ell^2$ whenever $\ell \ge 2$ is
+fixed and $k$ is sufficiently large (with $f(\cL_k, \cU_2) = 4k$ for all
+$k \ge 3$ and $f(\cL_2, \cU_2) = 10$)~\cite[Theorems~3.2 and~3.3 and
+Remark~3.4]{GaiserZavhorodko2026}, and analyzed the asymmetric regime where
+$k \ge 2$ is fixed and $\ell$ grows. For all $2 \le k \le \ell$, they
+established the lower bound~\cite[Theorem~4.1]{GaiserZavhorodko2026}
+\begin{equation}\label{eq:base-lb}
+  f(\cL_k, \cU_\ell) \ge k\ell + k - 1,
+\end{equation}
+strengthened to $f(\cL_k, \cU_\ell) \ge k\ell + k$ when $k\ell + k - 1$ is
+prime and to $f(\cL_2, \cU_\ell) \ge 2\ell + 3$ when $2\ell + 1$ is
+prime~\cite[Remark~4.2]{GaiserZavhorodko2026}. In the opposite direction, they
+obtained the eventual linear upper bounds $f(\cL_2, \cU_\ell) \le 4\ell$ and
+$f(\cL_3, \cU_\ell) \le 9\ell$~\cite[Corollary~4.3]{GaiserZavhorodko2026},
+together with $f(\cL_k, \cU_\ell) \le 3k\ell$ for all $k \ge 4$ and
+$\ell \ge k^2$~\cite[Theorem~4.4]{GaiserZavhorodko2026}. Motivated by these
+bounds and small-parameter data for $k \in \{2, 3\}$ and $\ell \le 10$, Collier
+Gaiser and Mykyta Zavhorodko posed two open problems in Section~5
+of~\cite{GaiserZavhorodko2026}. Their first problem (Open Problem~5.1
+of~\cite{GaiserZavhorodko2026}) asks whether, for every integer $k \ge 2$, the
+inequality
+\begin{equation}\label{eq:op51}
+  f(\cL_k, \cU_\ell) \le (k + 1)\ell
+\end{equation}
+holds for all sufficiently large $\ell$. Their second problem (Open Problem~5.2
+of~\cite{GaiserZavhorodko2026}) asks whether, for all integers $k > \ell \ge 3$,
+one has $f(\cL_k, \cU_\ell) = k\ell(\ell - h + 1)$ for some $h \in [1, \ell]$.
+
+\subsection{Main results}\label{subsec:main}
+We give a self-contained elementary resolution of Open Problem~5.1
+of~\cite{GaiserZavhorodko2026} in the affirmative for every integer $k \ge 2$,
+with explicit polynomial thresholds in $k$, and go further by determining the
+exact asymptotic slope $\lim_{\ell \to \infty} f(\cL_k, \cU_\ell)/\ell = k$
+across all $k \ge 2$, bounded-width additive windows for all $k \ge 4$ (and for
+$k = 3$ with odd $\ell$), and two infinite families of exact values for every
+$k \ge 3$. Every argument relies solely on elementary divisibility and
+finite-support Egyptian-fraction identities using at most three distinct
+denominators.
+
+\begin{theorem}[Universal first-element pinning]\label{thm:first-blue}
+For every integer $k \ge 2$ and every integer $\ell \ge 4k^2 + 10$, any
+two-coloring $c : [1, k\ell] \to \{\colR, \colB\}$ with $c(1) = \colB$ contains
+a red solution to $\cL_k$ or a blue solution to $\cU_\ell$. The same conclusion
+holds for $k = 3$ and every $\ell \ge 23$.
+\end{theorem}
+
+\begin{theorem}[Sharp additive sandwich for $k \ge 4$]\label{thm:ge-four}
+Let $k \ge 4$ be an integer, and define $L_0(k) = 4k^2 + 10$ if $k \ge 5$ is
+odd and $L_0(k) = 2k^4$ if $k \ge 4$ is even.
+\begin{enumerate}
+  \item[\textup{(1)}] For every integer $\ell \ge L_0(k)$,
+  \begin{equation}\label{eq:sand-all}
+    k\ell + k - 1 \le f(\cL_k, \cU_\ell) \le k\ell + 2k.
+  \end{equation}
+  \item[\textup{(2)}] For every odd integer $\ell \ge L_0(k)$,
+  \begin{equation}\label{eq:sand-odd}
+    k\ell + k - 1 \le f(\cL_k, \cU_\ell) \le k\ell + k,
+  \end{equation}
+  so $f(\cL_k, \cU_\ell) \in \{k\ell + k - 1, k\ell + k\}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Low-threshold upper bounds for $k = 3$ and $k = 2$]\label{thm:two-three}
+The following bounds hold:
+\begin{enumerate}
+  \item[\textup{(1)}] For every odd integer $\ell \ge 23$, one has
+  $f(\cL_3, \cU_\ell) \in \{3\ell + 2, 3\ell + 3\}$.
+  \item[\textup{(2)}] For every integer $\ell \ge 50$, one has
+  $3\ell + 2 \le f(\cL_3, \cU_\ell) \le 4\ell - 2$.
+  \item[\textup{(3)}] For every integer $\ell \ge 270$, one has
+  $2\ell + 1 \le f(\cL_2, \cU_\ell) \le 3\ell - 1$.
+\end{enumerate}
+\end{theorem}
+
+Combining Theorems~\ref{thm:ge-four} and~\ref{thm:two-three} resolves Open
+Problem~5.1 of~\cite{GaiserZavhorodko2026} for all $k \ge 2$.
+
+\begin{corollary}[Affirmative resolution of Open Problem~5.1 of~\cite{GaiserZavhorodko2026}]\label{cor:op51}
+For every integer $k \ge 2$, let $L_0(2) = 270$, $L_0(3) = 50$,
+$L_0(k) = 4k^2 + 10$ for odd $k \ge 5$, and $L_0(k) = 2k^4$ for even $k \ge 4$.
+Then for all integers $\ell \ge L_0(k)$, the Rado number $f(\cL_k, \cU_\ell)$
+exists and satisfies $f(\cL_k, \cU_\ell) \le (k + 1)\ell$.
+\end{corollary}
+
+For $k \ge 4$, Theorem~\ref{thm:ge-four} reduces the leading coefficient of the
+upper bound $3k\ell$ in~\cite[Theorem~4.4]{GaiserZavhorodko2026} by a factor of
+$3$ and replaces the linear gap $\ell - k + 1$ in~\eqref{eq:op51} by an
+additive window of width at most $k + 1$ (and width $1$ when $\ell$ is odd).
+Coupling this window with the prime obstruction
+of~\cite[Theorem~4.1]{GaiserZavhorodko2026} and with an asymmetric two-term
+decomposition at residue $\ell \equiv 1 \pmod{2k - 1}$ yields two infinite
+families of exact evaluations for every $k \ge 3$, showing that both
+$k\ell + k - 1$ and $k\ell + k$ occur persistently.
+
+\begin{theorem}[Two exact infinite families for every $k \ge 3$]\label{thm:exact}
+Let $k \ge 3$ be an integer.
+\begin{enumerate}
+  \item[\textup{(1)}] \textup{(Prime-obstruction exactness.)} Let
+  $L_{\mathrm{p}}(3) = 23$, $L_{\mathrm{p}}(k) = 4k^2 + 10$ for odd $k \ge 5$,
+  and $L_{\mathrm{p}}(k) = 2k^4$ for even $k \ge 4$. For every odd integer
+  $\ell \ge L_{\mathrm{p}}(k)$ such that $k\ell + k - 1$ is prime,
+  \begin{equation}\label{eq:exact-prime}
+    f(\cL_k, \cU_\ell) = k\ell + k.
+  \end{equation}
+  \item[\textup{(2)}] \textup{(Robertson--Schaal coincidence.)} Let
+  $L_{\mathrm{RS}}(3) = 270$, $L_{\mathrm{RS}}(k) = 4k^2 + 10$ for odd
+  $k \ge 5$, and $L_{\mathrm{RS}}(k) = 2k^4$ for even $k \ge 4$. For every
+  integer $\ell \ge L_{\mathrm{RS}}(k)$ (of either parity) satisfying
+  $\ell \equiv 1 \pmod{2k - 1}$,
+  \begin{equation}\label{eq:exact-rs}
+    f(\cL_k, \cU_\ell) = k\ell + k - 1 = f(\cL_k, \cL_\ell).
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+For $k = 2$ and for $k = 3$ with even $\ell$, the low-threshold arguments of
+Theorem~\ref{thm:two-three} yield slopes $3$ and $4$, respectively. By
+introducing two parametric families of three-term Egyptian decompositions whose
+reciprocal slopes converge to $2$ and $3$ and matching their shifted blue
+denominators via invertible linear congruences, we reduce the asymptotic slope
+all the way to $k$ for $k = 2$ and $k = 3$ as well.
+
+\begin{theorem}[Effective rational slopes for $k \in \{2, 3\}$ and exact asymptotic slope]\label{thm:slope}
+The following bounds and asymptotic formula hold:
+\begin{enumerate}
+  \item[\textup{(1)}] For every integer $t \ge 0$, setting $r = 6t + 1$, let
+  $L_2(t) \ge 2$ be the explicit integer in~\eqref{eq:L2-def}. For every
+  integer $\ell \ge L_2(t)$,
+  \begin{equation}\label{eq:slope-two}
+    2\ell + 1 \le f(\cL_2, \cU_\ell) \le
+    \left\lfloor \left(2 + \frac{1}{12t + 2}\right)\ell \right\rfloor.
+  \end{equation}
+  In particular, at $t = 0$, $f(\cL_2, \cU_\ell) \le \lfloor 5\ell/2 \rfloor$
+  for all $\ell \ge 60588$.
+  \item[\textup{(2)}] For every integer $t \ge 0$, setting $r = 12t + 7$, let
+  $L_3(t) \ge 2$ be the explicit integer in~\eqref{eq:L3-def}. For every
+  integer $\ell \ge L_3(t)$,
+  \begin{equation}\label{eq:slope-three}
+    3\ell + 2 \le f(\cL_3, \cU_\ell) \le
+    \left\lfloor \left(3 + \frac{1}{12t + 7}\right)\ell \right\rfloor.
+  \end{equation}
+  In particular, at $t = 0$, $f(\cL_3, \cU_\ell) \le \lfloor 22\ell/7 \rfloor$
+  for all $\ell \ge 26544370$.
+  \item[\textup{(3)}] Consequently, for every integer $k \ge 2$,
+  \begin{equation}\label{eq:tendsto}
+    \lim_{\ell \to \infty} \frac{f(\cL_k, \cU_\ell)}{\ell} = k.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\caption{Comparison between the eventual upper bounds
+of~\cite[Corollary~4.3 and Theorem~4.4]{GaiserZavhorodko2026} and
+Theorems~\ref{thm:ge-four}, \ref{thm:two-three}, and~\ref{thm:slope} for
+$2 \le k \le 8$ (with $L_{\mathrm{p}}(2) = L_0(2) = 270$). For $k = 3$, the
+odd-$\ell$ window holds from $L_{\mathrm{p}}(3) = 23$ onward; for
+$k \in \{2, 3\}$, the slope drops to $2 + 1/(12t + 2)$ and $3 + 1/(12t + 7)$
+for every $t \ge 0$.}\label{tab:summary}
+\small
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$k$ & Prior bound~\cite{GaiserZavhorodko2026} & $L_0(k)$ & General $\ell \ge L_0(k)$ & Odd $\ell \ge L_{\mathrm{p}}(k)$ & Limit slope \\
+\midrule
+$2$ & $4\ell$  & $270$  & $\le 3\ell - 1$              & $\le 3\ell - 1$                  & $2$ \\
+$3$ & $9\ell$  & $50$   & $\le 4\ell - 2$              & $\in \{3\ell + 2, 3\ell + 3\}$   & $3$ \\
+$4$ & $12\ell$ & $512$  & $\in [4\ell + 3, 4\ell + 8]$ & $\in \{4\ell + 3, 4\ell + 4\}$   & $4$ \\
+$5$ & $15\ell$ & $110$  & $\in [5\ell + 4, 5\ell + 10]$ & $\in \{5\ell + 4, 5\ell + 5\}$  & $5$ \\
+$6$ & $18\ell$ & $2592$ & $\in [6\ell + 5, 6\ell + 12]$ & $\in \{6\ell + 5, 6\ell + 6\}$  & $6$ \\
+$7$ & $21\ell$ & $206$  & $\in [7\ell + 6, 7\ell + 14]$ & $\in \{7\ell + 6, 7\ell + 7\}$  & $7$ \\
+$8$ & $24\ell$ & $8192$ & $\in [8\ell + 7, 8\ell + 16]$ & $\in \{8\ell + 7, 8\ell + 8\}$  & $8$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:summary} compares these bounds with the previously known linear
+upper bounds for $2 \le k \le 8$. Finally, regarding Open Problem~5.2
+of~\cite{GaiserZavhorodko2026} (which remains open in general), we record a
+short three-block coloring witness showing that $f(\cL_k, \cU_\ell)$ is always
+at least $3k\ell$ in the supercritical triangle $k > \ell \ge 3$, thereby
+excluding the two smallest candidate multipliers $\ell - h + 1 \in \{1, 2\}$
+(that is, $h \in \{\ell - 1, \ell\}$) across all $k > \ell \ge 3$; at
+$\ell = 3$ this lower bound is attained for $k \in \{4, 5\}$ and for all
+sufficiently large $k$ by~\cite[Table~1 and Theorem~3.3]{GaiserZavhorodko2026}.
+
+\begin{proposition}[Universal triple-product lower bound for $k > \ell \ge 3$]\label{prop:gt-three}
+For all integers $k > \ell \ge 3$, one has $f(\cL_k, \cU_\ell) \ge 3k\ell$.
+\end{proposition}
+
+\subsection{Proof strategy and organization}\label{subsec:strategy}
+Our upper bounds revolve around the interaction of three elementary mechanisms
+on an avoiding two-coloring $c : [1, N] \to \{\colR, \colB\}$ (one containing
+neither a red solution to $\cL_k$ nor a blue solution to $\cU_\ell$):
+
+\begin{enumerate}
+  \item[\textup{(1)}] \emph{Symmetric anchor-shift trapping.} Whenever
+  $c(b) = \colB$ and $b\ell \le N$, homogeneity of $\cU_\ell$ forces
+  $c(b\ell) = \colR$. If a $(k - 1)$-term red sum equals $bt$ with
+  $1 \le t < \ell$, $t \equiv \ell \pmod{2}$, and $b(\ell + t) \le N$, then
+  both $b(\ell - t)$ and $b(\ell + t)$ must be blue, whereupon the symmetric
+  two-term identity
+  \begin{equation}\label{eq:sym-bal}
+    \frac{(\ell - t)/2}{b(\ell - t)} + \frac{(\ell + t)/2}{b(\ell + t)}
+    = \frac{1}{2b} + \frac{1}{2b} = \frac{1}{b}
+  \end{equation}
+  produces a blue solution to $\cU_\ell$. (Collier Gaiser and Mykyta Zavhorodko
+  used the special case $b = 1$, $t \in \{k(k - 1), k(k - 1) + 1\}$ in Case~1
+  of~\cite[Theorem~4.4]{GaiserZavhorodko2026}; allowing both the blue anchor
+  $b \in [1, k]$ and the red shift $bt$ to vary eliminates almost all prefix
+  colorings already inside $[1, k\ell]$.)
+
+  \item[\textup{(2)}] \emph{Dyadic anchor descent and mod-$4$ slope
+  telescoping.} Once $c(1) = \colB$ is ruled out on $[1, k\ell]$
+  (Theorem~\ref{thm:first-blue}) and $c(1) = c(2) = \colR$ is trapped at anchor
+  $b = k$ or $b = 3$ inside $[1, k\ell + 2k]$, only the parity-split prefix
+  $c(1) = \colR$, $c(2) = \colB$ remains. For odd $k \ge 5$ and even $\ell$,
+  starting at $h = (k - 1)/2$ and iterating the contraction
+  $m \mapsto m' = (m + 1)/2$ whenever $m \equiv 1 \pmod{4}$ is red uses
+  $\gcd(m' - 1, m') = 1$ to build an even multiple of $m'$ as a $(k - 1)$-sum
+  of $\{1, m\}$, forcing $m'$ to be red until $m' \equiv 3 \pmod{4}$ terminates
+  against $b = 2$. For even $k \ge 4$, anchoring at $b = 2$ enforces a
+  one-sided mod-$4$ blue class (either all small multiples of $4$ or all small
+  integers congruent to $2$ modulo $4$), and splitting
+  $1/2 = 1/(2p) + q/p$ with $q = (k - 2)/2$ and $p = k - 1 = 2q + 1$ forces two
+  red elements at distance $p = k - 1$ inside $[1, 3\ell] \subseteq [1, k\ell]$.
+
+  \item[\textup{(3)}] \emph{Coupled two-slope Egyptian decompositions.} For
+  $k = 2$ (where $k - 1 = 1$ precludes $q = (k - 2)/2 \ge 1$) and for $k = 3$
+  with even $\ell$ (where the periodic red pattern
+  $\{1, 2\} \cup \{3\ell + 6j : j \ge 0\}$ prevents a constant-step trap on a
+  single slope above $3$), we combine two rational slopes simultaneously. Using
+  \begin{equation}\label{eq:decomp-two}
+    \frac{1}{4(2r + 1)} + \frac{r}{2(2r + 1)} + \frac{1}{4} = \frac{1}{2}
+  \end{equation}
+  with paired slopes $(4r + 1)/(2r)$ and $(4r + 3)/(2r + 1)$ ($r = 6t + 1$) for
+  $k = 2$, and
+  \begin{equation}\label{eq:decomp-three}
+    \frac{1}{9(r + 1)} + \frac{r}{9(r + 1)} + \frac{2}{9} = \frac{1}{3}
+  \end{equation}
+  with paired slopes $(3r + 1)/r$ and $(3r + 4)/(r + 1)$ ($r = 12t + 7$) for
+  $k = 3$, the weighted slope combinations equal $1$ identically in $r$, and a
+  single invertible linear congruence aligns both large denominators onto
+  forced blue neighbors of the two red slope progressions.
+\end{enumerate}
+
+Section~\ref{sec:prelim} reviews unconditional existence and establishes the
+lower bounds including Proposition~\ref{prop:gt-three}.
+Section~\ref{sec:balance} proves the reciprocal balance lemmas and
+Theorem~\ref{thm:first-blue}. Section~\ref{sec:ge-four} proves
+Theorem~\ref{thm:ge-four} for all $k \ge 4$. Section~\ref{sec:low} proves
+Theorem~\ref{thm:two-three}, Corollary~\ref{cor:op51}, and
+Theorem~\ref{thm:exact}. Section~\ref{sec:slopes} proves
+Theorem~\ref{thm:slope} and records concluding remarks on the remaining
+questions. Section~\ref{sec:lean} documents the Lean~4 formalization.
+
+\section{Preliminaries, Existence, and Lower Bounds}\label{sec:prelim}
+
+\subsection{Basic properties and unconditional existence}\label{subsec:exist}
+Write $\mathrm{Forces}(k, \ell, n)$ for the property that every two-coloring
+$c : \N_{+} \to \{\colR, \colB\}$ admits a red solution to $\cL_k$ in $[1, n]$
+or a blue solution to $\cU_\ell$ in $[1, n]$. Clearly
+$\mathrm{Forces}(k, \ell, m)$ and $m \le n$ imply
+$\mathrm{Forces}(k, \ell, n)$. Whenever the set
+$S_{k,\ell} = \{n \in \N_{+} : \mathrm{Forces}(k, \ell, n)\}$ is nonempty, the
+well-ordering of $\N$ yields a unique least element
+$f(\cL_k, \cU_\ell) = \min S_{k,\ell} \ge 1$ satisfying
+$\mathrm{Forces}(k, \ell, f(\cL_k, \cU_\ell))$ and $f(\cL_k, \cU_\ell) \le m$
+for every $m \in S_{k,\ell}$.
+
+A two-coloring $c$ is called \emph{$(k, \ell, n)$-avoiding} if $[1, n]$
+contains neither a red solution to $\cL_k$ nor a blue solution to $\cU_\ell$.
+Under any $(k, \ell, n)$-avoiding coloring $c$, two homogeneity rules apply:
+\begin{itemize}
+  \item If $a \ge 1$, $ka \le n$, and $c(a) = \colR$, then $c(ka) = \colB$
+  (setting $x_1 = \dots = x_k = a$ and $y = ka$ in $\cL_k$); contrapositively,
+  $c(ka) = \colR$ implies $c(a) = \colB$.
+  \item If $b \ge 1$, $b\ell \le n$, and $c(b) = \colB$, then
+  $c(b\ell) = \colR$ (setting $x_1 = \dots = x_\ell = b\ell$ and $y = b$ in
+  $\cU_\ell$); contrapositively, $c(b\ell) = \colB$ implies $c(b) = \colR$.
+\end{itemize}
+
+Although our main theorems for large $\ell$ directly exhibit explicit elements
+of $S_{k,\ell}$, unconditional nonemptiness of $S_{k,\ell}$ for all
+$k, \ell \ge 2$ guarantees that $f(\cL_k, \cU_\ell)$ is defined without side
+hypotheses. Following Collier Gaiser and Mykyta
+Zavhorodko~\cite[Lemmas~2.4 and~2.5 and Theorem~2.6]{GaiserZavhorodko2026},
+with the slight shortcut that their Lemma~2.5 argument extends verbatim to all
+odd $k \ge 3$ and closes directly at $k = 4$ (reducing the finite base check to
+the single pair $k = \ell = 2$), we include a complete proof.
+
+\begin{proposition}[{Unconditional existence; Collier Gaiser and Mykyta Zavhorodko~\cite[Theorem~2.6]{GaiserZavhorodko2026}}]\label{prop:exist}
+For all integers $k \ge 2$ and $\ell \ge 2$, there exists $n \ge 1$ such that
+$\mathrm{Forces}(k, \ell, n)$ holds.
+\end{proposition}
+
+\begin{proof}
+We establish three claims.
+
+\emph{Step~1 (Direct bound for $k \ge 3$ and $\ell \ge 2$).} Let $k \ge 3$,
+$\ell \ge 2$, and $N = k(k + 10)\ell$, and suppose $c$ is
+$(k, \ell, N)$-avoiding. If $c(1) = \colB$, then successively
+$c(\ell) = \colR$, $c(k\ell) = \colB$, $c(k) = \colR$, $c(k^2) = \colB$, and
+$c(k^2\ell) = \colR$ (since $k^2\ell < k(k + 1)\ell \le N$). From
+$(k - 1)(k + 1)\ell + \ell = k^2\ell$ we obtain $c((k + 1)\ell) = \colB$,
+whence $c(k + 1) = \colR$, $c(k(k + 1)) = \colB$, and
+$c(k(k + 1)\ell) = \colR$. From $(k - 1)k + (k + 1) = k^2 + 1$ we obtain
+$c(k^2 + 1) = \colB$ and hence $c((k^2 + 1)\ell) = \colR$ (since
+$k^2 + 1 \le k(k + 1)$), contradicting
+$(k^2 + 1)\ell + (k - 1)\ell = k(k + 1)\ell$.
+
+Thus $c(1) = \colR$, forcing $c(k) = \colB$, $c(k\ell) = \colR$,
+$c(k^2\ell) = \colB$, and $c(k^2) = \colR$. Since
+$(k - 1)(k + 1) + 1 = k^2$, we have $c(k + 1) = \colB$. The identity
+$1/(k + 1) + (\ell - 1)/(k(k + 1)(\ell - 1)) = 1/k$ forces
+$c(k(k + 1)(\ell - 1)) = \colR$, hence $c((k + 1)(\ell - 1)) = \colB$, and then
+$1/(k(k + 1)) + (\ell - 1)/((k + 1)(\ell - 1)) = 1/k$ forces
+$c(k(k + 1)) = \colR$. Since $(k - 2) \cdot 1 + 2 + k^2 = k(k + 1)$, we obtain
+$c(2) = \colB$, whence $c(2\ell) = \colR$, $c(2k\ell) = \colB$, and
+$c(2k) = \colR$. If $k = 2r + 1$ is odd ($r \ge 1$), then
+$r \cdot 1 + r(2k) + (r + 1) = k^2$ forces $c(r + 1) = \colB$, and
+$1/(k + 1) + (\ell - 1)/((k + 1)(\ell - 1)) = 1/(r + 1)$ is a blue solution to
+$\cU_\ell$, a contradiction. If $k = 2r$ is even ($r \ge 2$), then
+$r \cdot 1 + 3r + (r - 1)(2k) = k^2$ forces $c(3r) = \colB$; then
+$1/(3r) + (\ell - 1)/(3k(\ell - 1)) = 1/k$ gives $c(3k(\ell - 1)) = \colR$,
+hence $c(3(\ell - 1)) = \colB$, and $1/6 + (\ell - 1)/(3(\ell - 1)) = 1/2$
+forces $c(6) = \colR$. When $r = 2$ ($k = 4$), we have $3r = 6$, an immediate
+contradiction. When $r \ge 3$ ($k \ge 6$), $(k - 2) \cdot 1 + 6 + 6 = k + 10$
+gives $c(k + 10) = \colB$, hence $c((k + 10)\ell) = \colR$, $c(N) = \colB$, and
+$c(k(k + 10)) = \colR$, contradicting
+$(k - 6) \cdot 1 + 6 + 4(2k) + k(k + 1) = k(k + 10)$.
+
+\emph{Step~2 (Color-swapped inversion symmetry).} If
+$\mathrm{Forces}(k, \ell, m)$ holds with $m \ge 1$, set
+$N = \prod_{a=1}^{m} a \ge 1$, so $a \mid N$ and $1 \le N/a \le N$ for every
+$a \in [1, m]$. Given $c : [1, N] \to \{\colR, \colB\}$, let $c'(a)$ be the
+opposite color of $c(N/a)$ for $a \in [1, m]$. A red $\cL_k$-solution
+$\sum_{i=1}^k x_i = y$ under $c'$ gives the blue $\cU_k$-solution
+$\sum_{i=1}^k 1/(N/x_i) = \sum_{i=1}^k x_i/N = y/N = 1/(N/y)$ under $c$, while
+a blue $\cU_\ell$-solution $\sum_{i=1}^\ell 1/x_i = 1/y$ under $c'$ gives the
+red $\cL_\ell$-solution $\sum_{i=1}^\ell (N/x_i) = N/y$ under $c$. Hence
+$\mathrm{Forces}(\ell, k, N)$ holds; applying this to Step~1 covers $k = 2$ and
+all $\ell \ge 3$.
+
+\emph{Step~3 (Base pair $k = \ell = 2$).} Suppose $c$ is $(2, 2, 10)$-avoiding.
+If $c(1) = \colR$, then $c(2) = \colB$, $c(4) = \colR$, $c(5) = \colB$ (from
+$1 + 4 = 5$), and $c(10) = \colR$; if $c(6) = \colR$ then $4 + 6 = 10$ is red,
+while if $c(6) = \colB$ then $1/6 + 1/3 = 1/2$ forces $c(3) = \colR$ and
+$1 + 3 = 4$ is red. If $c(1) = \colB$, then $c(2) = \colR$, $c(4) = \colB$, and
+$c(8) = \colR$; if $c(3) = \colB$ then $c(6) = \colR$ and $2 + 6 = 8$ is red,
+while if $c(3) = \colR$ then $2 + 3 = 5$ gives $c(5) = \colB$, hence
+$c(10) = \colR$ and $2 + 8 = 10$ is red. Thus $\mathrm{Forces}(2, 2, 10)$
+holds.
+\end{proof}
+
+\subsection{Baseline and triple-product lower bounds}\label{subsec:lb}
+For completeness and for direct application in Theorem~\ref{thm:exact}, we
+record the lower bounds of~\cite[Theorem~4.1 and
+Remark~4.2]{GaiserZavhorodko2026} and then prove
+Proposition~\ref{prop:gt-three}.
+
+\begin{proposition}[{Baseline lower bounds; Collier Gaiser and Mykyta Zavhorodko~\cite[Theorem~4.1 and Remark~4.2]{GaiserZavhorodko2026}}]\label{prop:base-lb}
+Let $2 \le k \le \ell$.
+\begin{enumerate}
+  \item[\textup{(1)}] One has $f(\cL_k, \cU_\ell) \ge k\ell + k - 1$.
+  \item[\textup{(2)}] If $k\ell + k - 1$ is prime, then
+  $f(\cL_k, \cU_\ell) \ge k\ell + k$.
+  \item[\textup{(3)}] If $k = 2$ and $2\ell + 1$ is prime, then
+  $f(\cL_2, \cU_\ell) \ge 2\ell + 3$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+First observe that $R = [1, k - 1] \cup [k\ell, k\ell + k - 2]$ has no solution
+to $\cL_k$: if all $k$ summands lie in $[1, k - 1]$, their sum lies in
+$[k, k(k - 1)]$, disjoint from $R$ because $k(k - 1) < k\ell$; if $h \ge 1$
+summands lie in $[k\ell, k\ell + k - 2]$, their sum is at least
+$hk\ell + (k - h) \ge k\ell + k - 1 > \max R$. Next, whenever
+$1 \le a \le b < a\ell$ and $p > \max(b, \ell)$ is prime, the set
+$B = [a, b] \cup \{p\}$ contains no solution
+$\sum_{i=1}^\ell 1/x_i = 1/y$ to $\cU_\ell$: if $y = p$ then
+$\sum_{i=1}^\ell 1/x_i \ge \ell/p > 1/p$; if $y \in [a, b]$ and no $x_i$ equals
+$p$, then $\sum_{i=1}^\ell 1/x_i \ge \ell/b > 1/a \ge 1/y$; if $y \in [a, b]$
+and $S = \{i : x_i = p\}$ satisfies $1 \le |S| \le \ell$, set
+$T = \{1, \dots, \ell\} \setminus S$ and $P = \prod_{i \in T} x_i$, so clearing
+denominators in $|S|/p + \sum_{i \in T} 1/x_i = 1/y$ yields
+\[
+  y P |S| + p y \sum_{i \in T} \frac{P}{x_i} = p P,
+\]
+forcing $p \mid y P |S|$, which is impossible because $p$ is prime while
+$1 \le y \le b < p$, each $x_i$ ($i \in T$) lies in $[1, b] \subseteq [1, p - 1]$,
+and $1 \le |S| \le \ell < p$. Coloring $[k, k\ell - 1]$ blue and $R$ red proves
+(1) on $[1, k\ell + k - 2]$; adding $p = k\ell + k - 1$ to the blue class
+(noting $\ell < k\ell + k - 1$) proves (2) on $[1, k\ell + k - 1]$; for $k = 2$
+and $p = 2\ell + 1$ prime, coloring $[2, 2\ell - 1] \cup \{2\ell + 1\}$ blue
+and $\{1, 2\ell, 2\ell + 2\}$ red (whose pairwise sums
+$\{2, 2\ell + 1, 2\ell + 3, 4\ell, 4\ell + 2, 4\ell + 4\}$ are disjoint from
+$\{1, 2\ell, 2\ell + 2\}$ since $\ell \ge 2$) proves (3) on $[1, 2\ell + 2]$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:gt-three}]
+Let $k > \ell \ge 3$ and set $N = 3k\ell - 1$. Color $R = [3, 3k - 1]$ red and
+$B = \{1, 2\} \cup [3k, 3k\ell - 1]$ blue. Any $k$ elements of $R$ have sum at
+least $3k > \max R$, so there is no red solution to $\cL_k$. Suppose for
+contradiction that $\sum_{i=1}^\ell 1/x_i = 1/y$ with
+$x_1, \dots, x_\ell, y \in B$.
+\begin{itemize}
+  \item If $y \ge 3k$, then since every $x_i \le 3k\ell - 1$, we have
+  $\sum_{i=1}^\ell 1/x_i \ge \ell/(3k\ell - 1) > 1/(3k) \ge 1/y$, a
+  contradiction.
+  \item If $y = 2$, then either some $x_{i_0} \le 2$, giving
+  $1/x_{i_0} \ge 1/2$ together with $\ell - 1 \ge 2$ positive terms and hence
+  $\sum_{i=1}^\ell 1/x_i > 1/2$, or every $x_i \ge 3k$, giving
+  $\sum_{i=1}^\ell 1/x_i \le \ell/(3k) < 1/3 < 1/2$ because $\ell < k$.
+  \item If $y = 1$, no $x_i$ can equal $1$ (since $\ell \ge 3$ leaves positive
+  remaining terms). Let $S_2 = \{i : x_i = 2\}$ and
+  $S_L = \{1, \dots, \ell\} \setminus S_2$, so every $i \in S_L$ satisfies
+  $x_i \ge 3k$. If $|S_2| \ge 3$, the sum is at least $3/2 > 1$; if
+  $|S_2| = 2$, then $|S_L| = \ell - 2 \ge 1$ and the sum strictly exceeds
+  $2/2 = 1$; if $|S_2| \le 1$, then since $|S_L| \le \ell < k$, the sum is at
+  most $1/2 + |S_L|/(3k) < 1/2 + 1/3 = 5/6 < 1$.
+\end{itemize}
+In all cases no blue solution to $\cU_\ell$ exists, so
+$f(\cL_k, \cU_\ell) \ge N + 1 = 3k\ell$.
+\end{proof}
+
+\section{Reciprocal Balance Lemmas and Elimination of Blue \texorpdfstring{$1$}{1}}\label{sec:balance}
+
+We isolate the two-point and three-point forcing principles used throughout
+Sections~\ref{sec:balance} through~\ref{sec:slopes}.
+
+\begin{lemma}[Shift and symmetric anchor-shift trap]\label{lem:anchor-shift}
+Let $k, \ell \ge 2$, and let $c$ be a $(k, \ell, n)$-avoiding coloring.
+\begin{enumerate}
+  \item[\textup{(1)}] \textup{(Red shift pair.)} Suppose
+  $s = c_1 a_1 + c_2 a_2$ with $c_1 + c_2 = k - 1$, where each $a_j$ with
+  $c_j > 0$ satisfies $a_j \in [1, n]$ and $c(a_j) = \colR$. For every
+  $m \in [1, n]$ with $c(m) = \colR$, $s < m$, and $m + s \le n$, one has
+  $c(m - s) = c(m + s) = \colB$.
+  \item[\textup{(2)}] \textup{(Symmetric reciprocal balance.)} If $b \ge 1$,
+  $1 \le t < \ell$, $t \equiv \ell \pmod{2}$, and $b(\ell + t) \le n$, then
+  $c(b)$, $c(b(\ell - t))$, and $c(b(\ell + t))$ cannot all equal $\colB$.
+  \item[\textup{(3)}] \textup{(Anchor-shift trap.)} Under the hypotheses of
+  \textup{(1)} and~\textup{(2)}, if $c(b) = \colB$ and $s = bt$, a
+  contradiction follows.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (1), $c_1 a_1 + c_2 a_2 + (m - s) = m$ and $c_1 a_1 + c_2 a_2 + m = m + s$
+are $k$-term sums in $[1, n]$, so neither $m - s$ nor $m + s$ can be red. For
+(2), set $A = (\ell - t)/2 \ge 1$ and $B = (\ell + t)/2 \ge 1$; since
+$t \equiv \ell \pmod{2}$, both are integers with $A + B = \ell$,
+$b(\ell - t) = 2bA$, and $b(\ell + t) = 2bB$, so $A$ copies of $1/(b(\ell - t))$
+and $B$ copies of $1/(b(\ell + t))$ lie in $[1, n]$ and sum via~\eqref{eq:sym-bal}
+to $1/(2b) + 1/(2b) = 1/b$, violating avoidance of blue $\cU_\ell$. For (3),
+since $b\ell < b(\ell + t) \le n$ and $c(b) = \colB$, homogeneity gives
+$c(b\ell) = \colR$; applying (1) with $m = b\ell$ and $s = bt < b\ell$ yields
+$c(b(\ell - t)) = c(b(\ell + t)) = \colB$, contradicting (2).
+\end{proof}
+
+\begin{lemma}[Slope-forcing from mod-$4$ blue classes]\label{lem:slope-mod4}
+Let $k, \ell \ge 2$, let $q \ge 1$ and $p = 2q + 1$, let $c$ be a
+$(k, \ell, n)$-avoiding coloring with $c(2) = \colB$, and let $j$ be an integer
+satisfying $1 \le j < \ell$, $q \mid (\ell - j)$, and
+$w_j = p(\ell - j)/q \le n$.
+\begin{enumerate}
+  \item[\textup{(1)}] If $j \ge 2$, $4jp \le n$, and $c(4m) = \colB$ for every
+  integer $m \ge 1$ with $4m \le 4jp$, then $c(w_j) = \colR$.
+  \item[\textup{(2)}] If $2jp \le n$ and $c(2jp) = \colB$ (in particular, if
+  $j$ is odd and $c(4m + 2) = \colB$ for all $4m + 2 \le 2jp$), then
+  $c(w_j) = \colR$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Write $\ell - j = qu$ with $u \ge 1$, so $w_j = pu \ge 1$ and
+$(\ell - j)/w_j = q/p = (p - 1)/(2p) = 1/2 - 1/(2p)$. Under (2), $j$ copies of
+$1/(2jp)$ and $\ell - j$ copies of $1/w_j$ sum to
+$1/(2p) + (1/2 - 1/(2p)) = 1/2$, forcing $c(w_j) = \colR$. Under (1), if $j$ is
+even then $4 \mid 2jp$ with $2jp \le 4jp$, so $c(2jp) = \colB$ and (2) applies.
+If $j \ge 3$ is odd, then $j - 1 \ge 2$ is even, so both $x_1 = 2(j - 1)p$ and
+$x_2 = 4(j - 1)p$ are positive multiples of $4$ at most $4jp \le n$, hence
+blue; taking $j - 2$ copies of $1/x_1$, $2$ copies of $1/x_2$, and $\ell - j$
+copies of $1/w_j$ uses $(j - 2) + 2 + (\ell - j) = \ell$ terms summing to
+\begin{equation}\label{eq:odd-j-mod4}
+  \frac{j - 2}{2(j - 1)p} + \frac{2}{4(j - 1)p} + \frac{q}{p}
+  = \frac{1}{2p} + \frac{q}{p} = \frac{1}{2},
+\end{equation}
+which again forces $c(w_j) = \colR$. When $j$ and $p$ are both odd, $jp$ is odd
+and therefore $2jp \equiv 2 \pmod{4}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:first-blue}]
+Let $k \ge 2$, assume either $\ell \ge 4k^2 + 10$ or ($k = 3$ and
+$\ell \ge 23$), and suppose for contradiction that $c$ is
+$(k, \ell, n)$-avoiding with $n \ge k\ell$ and $c(1) = \colB$. By homogeneity,
+$c(\ell) = \colR$, $c(k\ell) = \colB$, and $c(k) = \colR$.
+
+\emph{Case~1: $\ell$ is even.} The $(k - 1)$-term red sum $t = (k - 1)k$ is
+even and satisfies $2 \le t < \ell$ and $\ell + t < 2\ell \le k\ell \le n$.
+Lemma~\ref{lem:anchor-shift}(3) with $b = 1$ yields a contradiction.
+
+\emph{Case~2: $\ell$ is odd and $k = 2r + 1 \ge 3$ is odd.} Set
+$D = rk = (k - 1)k/2 \ge 3$, so $2D = (k - 1)k$ and
+$(k - 2)k + 2(D + 1) < \ell$ (for $k = 3$ this equals $3 + 8 = 11 < 23$, and
+for $\ell \ge 4k^2 + 10$ it is at most $3k^2 + 2 < \ell$). For every
+$m \in [1, D + 1]$, the sum $t = (k - 2)k + 2m$ is odd (since $k - 2$ and $k$
+are odd) and satisfies $1 \le t < \ell$ and $\ell + t < 2\ell \le n$, so
+Lemma~\ref{lem:anchor-shift}(3) at $b = 1$ forces $c(2m) = \colB$. In
+particular, $c(2) = \colB$ and $c(2(D + 1)) = \colB$. The two identities
+\[
+  \frac{1}{2} + \frac{\ell - 1}{2\ell - 2} = 1, \qquad
+  \frac{D + 1}{2(D + 1)} + \frac{\ell - (D + 1)}{2\ell - 2 - 2D} = 1
+\]
+in $[1, 2\ell - 2] \subseteq [1, n]$ then force $c(2\ell - 2) = \colR$ and
+$c(2\ell - 2 - 2D) = \colR$, contradicting the red $\cL_k$-solution
+$(k - 1)k + (2\ell - 2 - 2D) = 2\ell - 2$.
+
+\emph{Case~3: $\ell$ is odd and $k = 2r \ge 2$ is even.} Here
+$\ell \ge 4k^2 + 10$. For every odd integer $u \in [1, 3k^2 + 9]$, the
+$(k - 1)$-term sum $t = (k - 2)k + u$ (using $k - 2$ copies of $k$ and one copy
+of $u$) is odd because $(k - 2)k$ is even, and satisfies $1 \le t < \ell$ and
+$\ell + t < 2\ell \le n$; hence Lemma~\ref{lem:anchor-shift}(3) at $b = 1$
+forces $c(u) = \colB$. In particular, $c(3) = \colB$. We branch on $c(6)$.
+\begin{itemize}
+  \item \emph{Subcase~3a: $c(6) = \colB$.} Set
+  $D = r(k - 1) = (k - 1)k/2 \in [1, k^2/2]$. If $D$ is odd, then $3(D + 2)$ is
+  odd and at most $3k^2 + 9$, so $c(3(D + 2)) = \colB$; the identities
+  $3/6 + (\ell - 3)/(2\ell - 6) = 1$ and
+  $1/6 + (D + 2)/(3(D + 2)) + (\ell - D - 3)/(2\ell - 6 - 2D) = 1$ force
+  $c(2\ell - 6) = c(2\ell - 6 - 2D) = \colR$, contradicting
+  $(k - 1)k + (2\ell - 6 - 2D) = 2\ell - 6$. If $D$ is even, then $3(D + 1)$ is
+  odd and at most $3k^2 + 9$, so $c(3(D + 1)) = \colB$; the identities
+  $1/6 + 1/3 + (\ell - 2)/(2\ell - 4) = 1$ and
+  $1/6 + (D + 1)/(3(D + 1)) + (\ell - D - 2)/(2\ell - 4 - 2D) = 1$ force
+  $c(2\ell - 4) = c(2\ell - 4 - 2D) = \colR$, contradicting
+  $(k - 1)k + (2\ell - 4 - 2D) = 2\ell - 4$.
+  \item \emph{Subcase~3b: $c(6) = \colR$ and $k \ge 4$.} Then $3(2k - 1)$ is
+  odd and at most $6k - 3 \le 3k^2 + 9$, so $c(3(2k - 1)) = \colB$. Since
+  $3\ell - 6 < 4\ell \le k\ell \le n$, the identities
+  $2/3 + (\ell - 2)/(3\ell - 6) = 1$ and
+  $1/3 + (2k - 1)/(3(2k - 1)) + (\ell - 2k)/(3\ell - 6k) = 1$ force
+  $c(3\ell - 6) = c(3\ell - 6k) = \colR$, contradicting
+  $(k - 1) \cdot 6 + (3\ell - 6k) = 3\ell - 6$.
+  \item \emph{Subcase~3c: $c(6) = \colR$ and $k = 2$.} Since
+  $c(2) = c(6) = \colR$ and $12 < 2\ell \le n$, homogeneity forces
+  $c(4) = c(12) = \colB$. The identities $2/4 + (\ell - 2)/(2\ell - 4) = 1$ and
+  $1/3 + 2/12 + (\ell - 3)/(2\ell - 6) = 1$ force
+  $c(2\ell - 4) = c(2\ell - 6) = \colR$, contradicting
+  $2 + (2\ell - 6) = 2\ell - 4$. \qedhere
+\end{itemize}
+\end{proof}
+
+\section{Sharp Additive Sandwich for \texorpdfstring{$k \ge 4$}{k >= 4}}\label{sec:ge-four}
+
+With $c(1) = \colR$ forced by Theorem~\ref{thm:first-blue}, we divide the proof
+of Theorem~\ref{thm:ge-four} into three lemmas covering $c(2) = \colR$,
+$c(2) = \colB$ with $k$ odd, and $c(2) = \colB$ with $k$ even. The second and
+third lemmas work entirely inside $[1, k\ell]$, so the additive overshoot above
+$k\ell$ comes solely from the prefix $c(1) = c(2) = \colR$.
+
+\begin{lemma}[Elimination of red $1$ and red $2$ for $k \ge 4$]\label{lem:red-12}
+Let $k \ge 4$ and $\ell \ge 2k + 2$, and let $c$ be a $(k, \ell, n)$-avoiding
+coloring with $c(1) = c(2) = \colR$. Then none of the following three
+conditions can hold:
+\begin{enumerate}
+  \item[\textup{(1)}] $\ell$ is odd and $n \ge k\ell + k$;
+  \item[\textup{(2)}] $\ell$ is even and $n \ge k\ell + 2k$;
+  \item[\textup{(3)}] $\ell \equiv 1 \pmod{2k - 1}$ and $n \ge k\ell + k - 1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+In every case $n \ge k\ell$, so $c(1) = \colR$ implies $c(k) = \colB$ and hence
+$c(k\ell) = \colR$.
+
+Under (1), the $(k - 1)$-term red sum $(k - 2) \cdot 1 + 2 = k = k \cdot 1$ has
+odd multiplier $t = 1 \equiv \ell \pmod{2}$ and $k(\ell + 1) = k\ell + k \le n$,
+contradicting Lemma~\ref{lem:anchor-shift}(3) at $b = k$.
+
+Under (2), we branch on $c(3)$. If $c(3) = \colR$, then $2k$ is a $(k - 1)$-term
+sum from $\{1, 2, 3\}$, namely $2 + 3 + 3 = 8$ for $k = 4$,
+$1 + 3 + 3 + 3 = 10$ for $k = 5$, and $(k - 3) \cdot 2 + 3 + 3 = 2k$ for
+$k \ge 6$. Since $t = 2$ is even and $k(\ell + 2) = k\ell + 2k \le n$,
+Lemma~\ref{lem:anchor-shift}(3) at $b = k$ gives a contradiction. If
+$c(3) = \colB$, let $m = \lfloor (2k - 2)/6 \rfloor$. Because $k \ge 4$, we
+have $m \ge 1$ and $k - 1 \le 6m \le 2k - 2$ (for $k \in \{4, 5\}$ one has
+$6m = 6$, and for $k \ge 6$ the interval $[k - 1, 2k - 2]$ contains $k \ge 6$
+consecutive integers). Setting $j = 6m - (k - 1) \in [0, k - 1]$, the
+$(k - 1)$-term red sum $(k - 1 - j) \cdot 1 + j \cdot 2 = 6m = 3(2m)$ has even
+multiplier $2m < \ell$ and
+$3(\ell + 2m) \le 3\ell + 2k - 2 < 4\ell \le k\ell \le n$, contradicting
+Lemma~\ref{lem:anchor-shift}(3) at $b = 3$.
+
+Under (3), applying Lemma~\ref{lem:anchor-shift}(1) at $m = k\ell$ to
+$(k - 1) \cdot 1 = k - 1$ (since $k\ell + k - 1 \le n$) yields
+$c(k\ell + k - 1) = \colB$, and applying Lemma~\ref{lem:anchor-shift}(1) to
+$(k - 2) \cdot 1 + 2 = k$ yields $c(k(\ell - 1)) = \colB$. Write
+$\ell - 1 = (2k - 1)q$ with $q \ge 1$, and set $A = (k - 1)q \ge 1$ and
+$B = kq + 1 \ge 1$. Then $A + B = (2k - 1)q + 1 = \ell$,
+$k\ell + k - 1 = k((2k - 1)q + 1) + k - 1 = (2k - 1)B$, and
+\begin{equation}\label{eq:rs-ident}
+  \frac{A}{k(\ell - 1)} + \frac{B}{k\ell + k - 1}
+  = \frac{(k - 1)q}{k(2k - 1)q} + \frac{B}{(2k - 1)B}
+  = \frac{k - 1 + k}{k(2k - 1)} = \frac{1}{k},
+\end{equation}
+yielding a blue solution to $\cU_\ell$ in $[1, k\ell + k - 1]$, a
+contradiction.
+\end{proof}
+
+We use the standard congruence solvability property in both the dyadic descent
+and the parametric two-slope arguments: whenever $M \ge 1$ and
+$\gcd(s, M) = 1$, the map $j \mapsto sj \bmod M$ on $\{0, \dots, M - 1\}$ is
+injective (as $M \mid s(j_2 - j_1)$ forces $M \mid (j_2 - j_1)$) and therefore
+surjective onto $\{0, \dots, M - 1\}$.
+
+\begin{lemma}[Dyadic anchor descent for odd $k \ge 5$]\label{lem:odd-descent}
+Let $k \ge 5$ be odd, $\ell \ge 4k^2 + 10$, and $n \ge k\ell$. No
+$(k, \ell, n)$-avoiding coloring satisfies $c(1) = \colR$ and $c(2) = \colB$.
+\end{lemma}
+
+\begin{proof}
+Suppose $c$ is $(k, \ell, n)$-avoiding with $c(1) = \colR$ and $c(2) = \colB$.
+
+\emph{Case~1: $\ell$ is odd.} Since $k \ge 5$ is odd, $k - 1 \ge 4$ is even. If
+$c(k - 1) = \colB$, then $(k - 1) \cdot 1 = (k - 1) \cdot 1$ has odd multiplier
+$t = 1$ and $(k - 1)(\ell + 1) < k\ell \le n$, contradicting
+Lemma~\ref{lem:anchor-shift}(3) at $b = k - 1$. If $c(k - 1) = \colR$, set
+$t_0 = (k - 1)/2$ and $t_2 = (3k - 5)/2$, corresponding to the $(k - 1)$-term
+red sums $(k - 1) \cdot 1 = 2t_0$ and
+$(k - 3) \cdot 1 + 2(k - 1) = 3k - 5 = 2t_2$. Since $t_2 - t_0 = k - 2$ is odd,
+one of $t_0, t_2$ is odd, and $2(\ell + t_2) = 2\ell + 3k - 5 < k\ell \le n$,
+contradicting Lemma~\ref{lem:anchor-shift}(3) at $b = 2$.
+
+\emph{Case~2: $\ell$ is even.} Set $h = (k - 1)/2 \in [2, k - 1]$. If
+$c(h) = \colB$, then $(k - 1) \cdot 1 = 2h$ has even multiplier $t = 2$ and
+$h(\ell + 2) < k\ell \le n$, contradicting Lemma~\ref{lem:anchor-shift}(3) at
+$b = h$. Thus $c(h) = \colR$ (so $h \ge 3$ as $c(2) = \colB$). If $h$ is even,
+then $(k - 1) \cdot 1 = 2h$ has even multiplier $h$ at $b = 2$ with
+$2(\ell + h) < k\ell \le n$, contradicting Lemma~\ref{lem:anchor-shift}(3).
+Hence $h$ is odd, so $k - 1 = 2h \equiv 2 \pmod{4}$ and
+$k - 2 \equiv 1 \pmod{4}$.
+
+We show by strong induction on $m$ that no odd integer $m \in [2, h]$ satisfies
+$c(m) = \colR$; taking $m = h$ completes the proof. Let $m \in [2, h]$ be odd
+with $c(m) = \colR$. If $m \equiv 3 \pmod{4}$, then
+$(k - 2) + m \equiv 0 \pmod{4}$, so $(k - 2) \cdot 1 + m = 2t$ has even
+multiplier $t = (k - 2 + m)/2 < \ell$ with $2(\ell + t) < k\ell \le n$,
+contradicting Lemma~\ref{lem:anchor-shift}(3) at $b = 2$. Otherwise
+$m \equiv 1 \pmod{4}$, so $m \ge 5$ and $m' = (m + 1)/2$ is odd with
+$3 \le m' < m \le h$ and $m - 1 = 2(m' - 1)$. Since $\gcd(m' - 1, m') = 1$,
+there exists $a \in [0, m' - 1]$ (with $a < h < k - 1$) such that
+$m' \mid (h + (m' - 1)a)$, say $h + (m' - 1)a = m'u$ with $u \ge 1$. Then
+\begin{equation}\label{eq:dyadic-sum}
+  (k - 1 - a) \cdot 1 + am = (k - 1) + a(m - 1) = 2(h + (m' - 1)a) = m'(2u)
+\end{equation}
+is a $(k - 1)$-term red sum at most $(k - 1)m < k^2$, with even multiplier
+$2u < \ell$ and $m'(\ell + 2u) \le (k - 1)\ell + k^2 \le k\ell \le n$. If
+$c(m') = \colB$, Lemma~\ref{lem:anchor-shift}(3) at $b = m'$ gives a
+contradiction; if $c(m') = \colR$, the induction hypothesis at $m' < m$ gives a
+contradiction.
+\end{proof}
+
+\begin{lemma}[Mod-$4$ slope telescoping for even $k \ge 4$]\label{lem:even-tele}
+Let $k \ge 4$ be even, $\ell \ge 2k^4$, and $n \ge k\ell$. No
+$(k, \ell, n)$-avoiding coloring satisfies $c(1) = \colR$ and $c(2) = \colB$.
+\end{lemma}
+
+\begin{proof}
+Suppose $c$ is $(k, \ell, n)$-avoiding with $c(1) = \colR$ and $c(2) = \colB$.
+Set $q = (k - 2)/2 \ge 1$ and $p = k - 1 = 2q + 1 \ge 3$. For every
+$j \in [1, \ell - 1]$ with $q \mid (\ell - j)$, the integer
+$w_j = p(\ell - j)/q$ satisfies $w_j \le (p/q)\ell \le 3\ell < k\ell \le n$
+(since $p = 2q + 1 \le 3q$ and $k \ge 4$), and whenever $j_2 = j_1 + sq < \ell$
+we have
+\begin{equation}\label{eq:wj-diff}
+  w_{j_1} - w_{j_2} = p \cdot \frac{sq}{q} = s(k - 1).
+\end{equation}
+
+\emph{Case~1: $q \equiv \ell \pmod{2}$.} Put
+$j_1 = ((\ell - 2) \bmod q) + 2 \in [2, q + 1]$ and
+$j_2 = j_1 + q \in [q + 2, 2q + 1]$, so $q \mid (\ell - j_1)$,
+$q \mid (\ell - j_2)$, and $j_2 \le k$. For every integer $m \ge 1$ with
+$4m \le 4j_2 p \le 4k^2$, if $c(4m) = \colR$ then the $(k - 1)$-term red sum
+$(k - 2) \cdot 1 + 4m = 2(q + 2m)$ has $q + 2m \equiv q \equiv \ell \pmod{2}$
+and $2(\ell + q + 2m) \le 2\ell + k + 4k^2 \le 4\ell \le k\ell \le n$,
+contradicting Lemma~\ref{lem:anchor-shift}(3) at $b = 2$. Thus $c(4m) = \colB$
+for all such $m$. Applying Lemma~\ref{lem:slope-mod4}(1) to $j_1$ and $j_2$
+yields $c(w_{j_1}) = c(w_{j_2}) = \colR$, and by~\eqref{eq:wj-diff} with
+$s = 1$, $(k - 1) \cdot 1 + w_{j_2} = w_{j_1}$ is a red solution to $\cL_k$, a
+contradiction.
+
+\emph{Case~2: $q \not\equiv \ell \pmod{2}$.} For every integer $m \ge 0$ with
+$4m + 2 \le 3k^4$, if $c(4m + 2) = \colR$ then
+$(k - 2) \cdot 1 + (4m + 2) = 2(q + 2m + 1)$ satisfies
+$q + 2m + 1 \equiv \ell \pmod{2}$ and
+$2\ell + (k - 2) + 3k^4 \le 4\ell \le k\ell \le n$ (since
+$2\ell \ge 4k^4 > 3k^4 + k$), contradicting Lemma~\ref{lem:anchor-shift}(3) at
+$b = 2$. Hence $c(4m + 2) = \colB$ for all $4m + 2 \le 3k^4$.
+
+Let $j_0 = ((\ell - 1) \bmod q) + 1 \in [1, q]$, so $q \mid (\ell - j_0)$, and
+set $j_1 = j_0$ if $j_0$ is odd and $j_1 = j_0 + q$ if $j_0$ is even. Then
+$j_1 \in [1, 2q]$ satisfies $q \mid (\ell - j_1)$, and $j_1$ is odd (if $j_0$
+is even and $q$ were even, then $\ell = j_0 + qu$ would be even, contradicting
+$q \not\equiv \ell \pmod{2}$). Since $2j_1 p \le 2k^2 \le 3k^4$ and
+$2j_1 p \equiv 2 \pmod{4}$, Lemma~\ref{lem:slope-mod4}(2) forces
+$c(w_{j_1}) = \colR$. Now set $j_2 = j_1 + q \in [q + 1, 3q]$, so
+$q \mid (\ell - j_2)$. We verify that $c(2j_2 p) = \colB$:
+\begin{itemize}
+  \item If $j_2$ is odd, then $2j_2 p \equiv 2 \pmod{4}$ and
+  $2j_2 p \le 3k^2 \le 3k^4$, so $c(2j_2 p) = \colB$ directly.
+  \item If $j_2$ is even, put $E = 2j_2 p \le 3(k - 2)(k - 1)$ and suppose
+  $c(E) = \colR$. Define $j_3 = j_1 + Eq$; since $E$ is even and $j_1$ is odd,
+  $j_3$ is odd, $q \mid (\ell - j_3)$, and
+  \[
+    2j_3 p = (2j_1 + E(k - 2))p \le \bigl(2k + 3(k - 2)^2 k\bigr)k \le 3k^4
+  \]
+  because $3(k - 2)^2 = 3k^2 - 12k + 12 \le 3k^2 - 6k$ for $k \ge 4$. Moreover
+  $j_3 < 3k^4/2 < \ell$. Since $2j_3 p \equiv 2 \pmod{4}$,
+  Lemma~\ref{lem:slope-mod4}(2) gives $c(w_{j_3}) = \colR$, and
+  by~\eqref{eq:wj-diff} with $s = E$, $(k - 1)E + w_{j_3} = w_{j_1}$ is a red
+  solution to $\cL_k$, a contradiction.
+\end{itemize}
+With $c(2j_2 p) = \colB$ established, Lemma~\ref{lem:slope-mod4}(2) yields
+$c(w_{j_2}) = \colR$, and $(k - 1) \cdot 1 + w_{j_2} = w_{j_1}$ is a red
+solution to $\cL_k$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ge-four}]
+Let $k \ge 4$ and $\ell \ge L_0(k)$; note that
+$L_0(k) \ge 4k^2 + 10 > 2k + 2$ in all cases (for even $k \ge 4$,
+$2k^4 \ge 32k^2 > 4k^2 + 10$). The lower bound
+$f(\cL_k, \cU_\ell) \ge k\ell + k - 1$ holds by Proposition~\ref{prop:base-lb}(1).
+Set $n = k\ell + k$ if $\ell$ is odd and $n = k\ell + 2k$ if $\ell$ is even;
+for any $(k, \ell, n)$-avoiding coloring $c$, Theorem~\ref{thm:first-blue}
+forces $c(1) = \colR$, Lemma~\ref{lem:red-12} rules out $c(2) = \colR$, and
+Lemma~\ref{lem:odd-descent} (odd $k \ge 5$) or Lemma~\ref{lem:even-tele} (even
+$k \ge 4$) rules out $c(2) = \colB$. Hence $\mathrm{Forces}(k, \ell, n)$ holds,
+giving both~\eqref{eq:sand-all} and~\eqref{eq:sand-odd}.
+\end{proof}
+
+\section{Low-Threshold Bounds for \texorpdfstring{$k \in \{2, 3\}$}{k in \{2, 3\}}, Open Problem 5.1, and Exact Families}\label{sec:low}
+
+\subsection{Proof of Theorem~\texorpdfstring{\ref{thm:two-three}}{1.3} and Corollary~\texorpdfstring{\ref{cor:op51}}{1.4}}\label{subsec:low-proof}
+A recurring three-term Egyptian identity eliminates the parity-split case
+$c(1) = \colR$, $c(2) = \colB$ inside $[1, 3\ell - 1]$ for both $k = 2$ and
+even-$\ell$ $k = 3$: whenever $\ell \ge 30$,
+$c(2) = c(72) = c(x) = c(y) = \colB$ with $x, y \in [8, n]$, $4 \mid x$,
+$8 \mid y$, and $2x + y = 8(\ell - 9)$, setting $A = x/4 \ge 1$ and
+$B = y/8 \ge 1$ yields $9 + A + B = \ell$ and
+\begin{equation}\label{eq:848}
+  \frac{9}{72} + \frac{A}{x} + \frac{B}{y}
+  = \frac{1}{8} + \frac{1}{4} + \frac{1}{8} = \frac{1}{2},
+\end{equation}
+giving a blue solution to $\cU_\ell$. Here $x \approx 5\ell/2$ (arising from
+$1/2 - 1/10 = 2/5$) and $y \approx 3\ell$ (arising from $1/2 - 1/6 = 1/3$)
+satisfy $2x + y \approx 8\ell$, matching $8(\ell - 9)$ in the leading term.
+
+\begin{table}[ht]
+\centering
+\caption{Left: congruence parameters for $k = 3$ (even $\ell \ge 50$)
+in~\eqref{eq:5510}, with $c_{\mathrm{f}}/s = 1/5$, $x = 3\ell - u$
+($3 \nmid u$), and $y = 4\ell - v$ ($v \equiv 2 \pmod{4}$). Right: congruence
+parameters for $k = 2$ ($\ell \ge 270$) in~\eqref{eq:848}, with
+$x = 5(\ell - c_0)/2 + \varepsilon$ and $y = 3\ell - u$
+($3 \nmid u$).}\label{tab:mod58}
+\small
+\begin{tabular}{@{}cccc@{\hspace{2.2em}}cccc@{}}
+\toprule
+$\ell \bmod 5$ & $(c_{\mathrm{f}}, s)$ & $u$ & $v$ & $\ell \bmod 8$ & $c_0$ & $\varepsilon$ & $u$ \\
+\midrule
+$0$ & $(4, 20)$ & $5$  & $30$ & $0$ & $2$  & $+1$ & $64$ \\
+$1$ & $(4, 20)$ & $13$ & $14$ & $1$ & $3$  & $+1$ & $59$ \\
+$2$ & $(4, 20)$ & $11$ & $18$ & $2$ & $12$ & $+1$ & $14$ \\
+$3$ & $(8, 40)$ & $19$ & $42$ & $3$ & $1$  & $-1$ & $65$ \\
+$4$ & $(4, 20)$ & $17$ & $6$  & $4$ & $6$  & $+1$ & $44$ \\
+--  & --        & --   & --   & $5$ & $3$  & $-1$ & $55$ \\
+--  & --        & --   & --   & $6$ & $4$  & $-1$ & $50$ \\
+--  & --        & --   & --   & $7$ & $9$  & $+1$ & $29$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:two-three}]
+The lower bounds $3\ell + 2$ and $2\ell + 1$ follow from
+Proposition~\ref{prop:base-lb}(1).
+
+\emph{Part~\textup{(1)} ($k = 3$, odd $\ell \ge 23$, $N = 3\ell + 3$).} Suppose
+$c$ is $(3, \ell, N)$-avoiding. Theorem~\ref{thm:first-blue} gives
+$c(1) = \colR$. If $c(2) = \colR$, homogeneity gives $c(3) = \colB$, and
+$1 + 2 = 3 \cdot 1$ contradicts Lemma~\ref{lem:anchor-shift}(3) at $b = 3$,
+$t = 1$ (since $3(\ell + 1) = N$). If $c(2) = \colB$, then $1 + 1 = 2 \cdot 1$
+contradicts Lemma~\ref{lem:anchor-shift}(3) at $b = 2$, $t = 1$ (since
+$2(\ell + 1) < N$). Thus $f(\cL_3, \cU_\ell) \in \{3\ell + 2, 3\ell + 3\}$.
+
+\emph{Part~\textup{(2)} ($k = 3$, $\ell \ge 50$, $N = 4\ell - 2$).} For odd
+$\ell$, Part~(1) gives $f(\cL_3, \cU_\ell) \le 3\ell + 3 < 4\ell - 2$. Assume
+$\ell \ge 50$ is even, and suppose $c$ is $(3, \ell, N)$-avoiding. Since
+$50 \ge 4 \cdot 3^2 + 10 = 46$, Theorem~\ref{thm:first-blue} gives
+$c(1) = \colR$.
+\begin{itemize}
+  \item If $c(2) = \colR$, then $1 + 1 + 1 = 3$ forces $c(3) = \colB$. For each
+  $m \in \{4, 8\}$, if $c(3m) = \colR$, then $3m + 3m = 3(2m)$ has even
+  multiplier $2m$ and $3(\ell + 2m) = 3\ell + 6m \le 3\ell + 48 \le 4\ell - 2$,
+  so Lemma~\ref{lem:anchor-shift}(3) at $b = 3$ yields a contradiction; hence
+  $c(12) = c(24) = \colB$. Then $1/12 + (\ell - 1)/(4\ell - 4) = 1/3$ forces
+  $c(4\ell - 4) = \colR$, and $2/24 + (\ell - 2)/(4\ell - 8) = 1/3$ forces
+  $c(4\ell - 8) = \colR$, giving the red $\cL_3$-solution
+  $2 + 2 + (4\ell - 8) = 4\ell - 4$ in $[1, N]$.
+  \item If $c(2) = \colB$, then for every $m \in [1, 21]$, if $c(2m) = \colR$
+  we have $2m + 2m = 2(2m)$ with even multiplier $2m$ and
+  $2(\ell + 2m) \le 2\ell + 84 \le 4\ell - 2$, contradicting
+  Lemma~\ref{lem:anchor-shift}(3) at $b = 2$; hence $c(2m) = \colB$ for all
+  $m \in [1, 21]$. Likewise $1 + 3 = 2 \cdot 2$ with
+  $2(\ell + 2) \le 4\ell - 2$ forces $c(3) = \colB$. Thus $c(3\ell) = \colR$,
+  and for every $j \in [1, 7]$, $j/(6j) + (\ell - j)/(3\ell - 3j) = 1/2$ (since
+  $6j \le 42$ is blue) forces $c(3\ell - 3j) = \colR$. Applying
+  Lemma~\ref{lem:anchor-shift}(1) with $1 + 1 = 2$ to $3\ell - 3j$
+  ($0 \le j \le 7$) gives $c(3\ell - u) = \colB$ for all $u \in [1, 19]$ with
+  $3 \nmid u$. Similarly, for every $j \in \{1, 3, 4, 7, 10\}$, since
+  $4j \le 40$ is blue, $j/(4j) + (\ell - j)/(4\ell - 4j) = 1/2$ forces
+  $c(4\ell - 4j) = \colR$, and $1 + 1 + (4\ell - 4j - 2) = 4\ell - 4j$ forces
+  $c(4\ell - (4j + 2)) = \colB$. Selecting $(c_{\mathrm{f}}, s, u, v)$ by
+  $\ell \bmod 5$ from Table~\ref{tab:mod58} (left) ensures
+  $5 \mid (3\ell - u)$, $10 \mid (4\ell - v)$, $3 \nmid u$, and $v = 4j + 2$
+  with $j \in \{1, 3, 4, 7, 10\}$; then $A = (3\ell - u)/5 \ge 1$ and
+  $B = (4\ell - v)/10 \ge 1$ satisfy $c_{\mathrm{f}} + A + B = \ell$ and
+  \begin{equation}\label{eq:5510}
+    \frac{c_{\mathrm{f}}}{s} + \frac{A}{3\ell - u} + \frac{B}{4\ell - v}
+    = \frac{1}{5} + \frac{1}{5} + \frac{1}{10} = \frac{1}{2},
+  \end{equation}
+  yielding a blue solution to $\cU_\ell$ in $[1, 4\ell - 6] \subseteq [1, N]$.
+\end{itemize}
+
+\emph{Part~\textup{(3)} ($k = 2$, $\ell \ge 270$, $N = 3\ell - 1$).} Suppose
+$c$ is $(2, \ell, N)$-avoiding. Theorem~\ref{thm:first-blue} gives
+$c(1) = \colR$, and homogeneity gives $c(2) = \colB$. We first show that
+$c(3\ell - 3j) = \colR$ for every $j \in [1, 22]$ and that $c(72) = \colB$.
+\begin{itemize}
+  \item If $\ell$ is even, then for every $4m \le 264$,
+  Lemma~\ref{lem:anchor-shift}(3) at $b = 2$ with $s = 4m = 2(2m)$ and
+  $2\ell + 264 \le 3\ell - 1$ forces $c(4m) = \colB$, so in particular
+  $c(72) = \colB$. Lemma~\ref{lem:slope-mod4}(1) with $(p, q) = (3, 1)$ gives
+  $c(3\ell - 3j) = \colR$ for all $j \in [2, 22]$. Then
+  $6 + (3\ell - 12) = 3\ell - 6$ forces $c(6) = \colB$, and
+  $1/6 + (\ell - 1)/(3\ell - 3) = 1/2$ gives $c(3\ell - 3) = \colR$.
+  \item If $\ell$ is odd (so $\ell \ge 271$), then for every $4m + 2 \le 270$,
+  Lemma~\ref{lem:anchor-shift}(3) at $b = 2$ with $s = 4m + 2$ and
+  $2\ell + 270 \le 3\ell - 1$ forces $c(4m + 2) = \colB$. For every odd
+  $j \in [1, 45]$, we have $6j \equiv 2 \pmod{4}$ and $6j \le 270$, so
+  Lemma~\ref{lem:slope-mod4}(2) with $(p, q) = (3, 1)$ gives
+  $c(3\ell - 3j) = \colR$. Consequently, for every $s \in [1, 11]$,
+  $12s + (3\ell - 3(1 + 4s)) = 3\ell - 3$ forces $c(12s) = \colB$ (at $s = 6$,
+  $c(72) = \colB$), and for every even $j = 2s \in [2, 22]$,
+  $j/(12s) + (\ell - j)/(3\ell - 3j) = 1/2$ forces $c(3\ell - 3j) = \colR$.
+\end{itemize}
+Applying Lemma~\ref{lem:anchor-shift}(1) with $s = 1$ to $3\ell - 3j$
+($1 \le j \le 22$) yields $c(3\ell - u) = \colB$ for all $u \in [4, 65]$ with
+$3 \nmid u$. Next, for every $c_0 \in [1, 12]$ with
+$c_0 \equiv \ell \pmod{2}$, Lemma~\ref{lem:anchor-shift}(3) at $b = 2$ with
+$10c_0 = 2(5c_0)$ and $2\ell + 120 \le N$ forces $c(10c_0) = \colB$, and then
+$c_0/(10c_0) + (\ell - c_0)/(5(\ell - c_0)/2) = 1/2$ forces
+$c(5(\ell - c_0)/2) = \colR$, so both neighbors $5(\ell - c_0)/2 \pm 1$ are
+blue. Choosing $(c_0, \varepsilon, u)$ by $\ell \bmod 8$ from
+Table~\ref{tab:mod58} (right) gives $c_0 \equiv \ell \pmod{2}$,
+$u \in [14, 65]$ with $3 \nmid u$,
+$x = 5(\ell - c_0)/2 + \varepsilon \equiv 0 \pmod{4}$,
+$y = 3\ell - u \equiv 0 \pmod{8}$, and $2x + y = 8(\ell - 9)$,
+contradicting~\eqref{eq:848}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:op51}]
+Existence holds by Proposition~\ref{prop:exist}. For $k = 2$ and
+$\ell \ge 270$, Theorem~\ref{thm:two-three}(3) gives
+$f(\cL_2, \cU_\ell) \le 3\ell - 1 \le 3\ell$. For $k = 3$ and $\ell \ge 50$,
+Theorem~\ref{thm:two-three}(2) gives
+$f(\cL_3, \cU_\ell) \le 4\ell - 2 \le 4\ell$. For $k \ge 4$ and
+$\ell \ge L_0(k)$, we have $2k \le L_0(k) \le \ell$, so
+Theorem~\ref{thm:ge-four}(1) gives
+$f(\cL_k, \cU_\ell) \le k\ell + 2k \le (k + 1)\ell$.
+\end{proof}
+
+\subsection{Proof of Theorem~\texorpdfstring{\ref{thm:exact}}{1.5}}\label{subsec:exact-proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:exact}]
+For part~(1), if $k \ge 3$ and $\ell \ge L_{\mathrm{p}}(k)$ is odd with
+$k\ell + k - 1$ prime, then $f(\cL_k, \cU_\ell) \ge k\ell + k$ by
+Proposition~\ref{prop:base-lb}(2) and $f(\cL_k, \cU_\ell) \le k\ell + k$ by
+Theorem~\ref{thm:two-three}(1) (for $k = 3$) and Theorem~\ref{thm:ge-four}(2)
+(for $k \ge 4$).
+
+For part~(2), let $k \ge 3$ and $\ell \ge L_{\mathrm{RS}}(k)$ with
+$\ell \equiv 1 \pmod{2k - 1}$. Proposition~\ref{prop:base-lb}(1) gives
+$f(\cL_k, \cU_\ell) \ge k\ell + k - 1$, so it suffices to exclude any
+$(k, \ell, k\ell + k - 1)$-avoiding coloring $c$. Theorem~\ref{thm:first-blue}
+forces $c(1) = \colR$. When $k \ge 4$, Lemma~\ref{lem:red-12}(3) excludes
+$c(2) = \colR$, while Lemma~\ref{lem:odd-descent} (odd $k \ge 5$) and
+Lemma~\ref{lem:even-tele} (even $k \ge 4$) exclude $c(2) = \colB$. When $k = 3$
+and $\ell \ge 270$ with $\ell \equiv 1 \pmod{5}$, the same
+identity~\eqref{eq:rs-ident} rules out $c(2) = \colR$: we have $c(3) = \colB$,
+$c(3\ell) = \colR$, $c(3\ell + 2) = \colB$ (from $1 + 1 = 2$), and
+$c(3(\ell - 1)) = \colB$ (from $1 + 2 = 3$), so with $q = (\ell - 1)/5 \ge 53$,
+$2q$ copies of $1/(3(\ell - 1))$ and $3q + 1$ copies of $1/(3\ell + 2)$ sum to
+$2/15 + 1/5 = 1/3$. If instead $c(2) = \colB$ and $\ell$ is odd, then
+$1 + 1 = 2$ contradicts Lemma~\ref{lem:anchor-shift}(3) at $b = 2$. Finally, if
+$c(2) = \colB$ and $\ell \ge 270$ is even, then for every $m \in [1, 66]$,
+$2m + 2m = 2(2m)$ with $2\ell + 264 \le 3\ell + 2$ forces $c(2m) = \colB$
+(including $c(72) = \colB$); hence
+$j/(6j) + (\ell - j)/(3\ell - 3j) = 1/2$ gives $c(3\ell - 3j) = \colR$ for
+$1 \le j \le 22$, so $1 + 1 = 2$ forces $c(3\ell - u) = \colB$ for all
+$u \in [5, 65]$ with $3 \nmid u$, and for each $c_0 \in \{2, 4, 6, 8\}$,
+$c_0/(10c_0) + (\ell - c_0)/(5(\ell - c_0)/2) = 1/2$ gives
+$c(5(\ell - c_0)/2) = \colR$, whence $c(5(\ell - c_0)/2 \pm 2) = \colB$.
+Setting $(c_0, \varepsilon, u)$ equal to $(4, +2, 56)$, $(6, -2, 38)$,
+$(8, -2, 28)$, and $(2, -2, 58)$ for $\ell \equiv 0, 2, 4, 6 \pmod{8}$,
+respectively, yields $x = 5(\ell - c_0)/2 + \varepsilon \equiv 0 \pmod{4}$ and
+$y = 3\ell - u \equiv 0 \pmod{8}$ with $2x + y = 8(\ell - 9)$,
+contradicting~\eqref{eq:848} inside $[1, 3\ell] \subseteq [1, 3\ell + 2]$. The
+final equality $k\ell + k - 1 = f(\cL_k, \cL_\ell)$ is the theorem of Robertson
+and Schaal~\cite{RobertsonSchaal2001}.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{First three exact evaluations $f = f(\cL_k, \cU_\ell)$ certified by
+each clause of Theorem~\ref{thm:exact} for $3 \le k \le 7$, with
+$p = k\ell + k - 1$ prime and $\ell$ odd in part~(1), and
+$\ell \equiv 1 \pmod{2k - 1}$ of either parity in
+part~(2).}\label{tab:exact}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}cclcl@{}}
+\toprule
+$k$ & $L_{\mathrm{p}}(k)$ & First three $(\ell, p, f)$, part~(1) & $L_{\mathrm{RS}}(k)$ & First three $(\ell, f)$, part~(2) \\
+\midrule
+$3$ & $23$   & $(23,71,72)$, $(27,83,84)$, $(29,89,90)$                & $270$  & $(271,815)$, $(276,830)$, $(281,845)$ \\
+$4$ & $512$  & $(515,2063,2064)$, $(521,2087,2088)$, $(527,2111,2112)$ & $512$  & $(512,2051)$, $(519,2079)$, $(526,2107)$ \\
+$5$ & $110$  & $(113,569,570)$, $(119,599,600)$, $(123,619,620)$       & $110$  & $(118,594)$, $(127,639)$, $(136,684)$ \\
+$6$ & $2592$ & $(2607,15647,15648)$, $(2611,15671,15672)$, $(2613,15683,15684)$ & $2592$ & $(2597,15587)$, $(2608,15653)$, $(2619,15719)$ \\
+$7$ & $206$  & $(211,1483,1484)$, $(215,1511,1512)$, $(221,1553,1554)$ & $206$  & $(209,1469)$, $(222,1560)$, $(235,1651)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:exact} lists the first three exact values produced by each part
+of Theorem~\ref{thm:exact} for $3 \le k \le 7$.
+
+\section{Coupled Two-Slope Decompositions and Exact Asymptotic Slopes}\label{sec:slopes}
+
+\subsection{Effective slope \texorpdfstring{$2 + 1/(12t + 2)$}{2 + 1/(12t + 2)} for \texorpdfstring{$k = 2$}{k = 2}}\label{subsec:slope-two}
+Fix an integer $t \ge 0$ and define
+\begin{equation}\label{eq:L2-def}
+\begin{gathered}
+  r = 6t + 1, \quad p_a = 4r + 1, \quad q_a = 2r, \quad
+  p_b = 4r + 3, \quad q_b = 2r + 1,\\
+  c_{\mathrm{fix}} = p_a(p_b r + 2), \quad
+  M = 32 p_a p_b q_b r(p_b r + 2), \quad
+  L_2(t) = 2r(M + 4) + 100.
+\end{gathered}
+\end{equation}
+
+\begin{lemma}\label{lem:cop-two}
+With the notation~\eqref{eq:L2-def}, $\gcd(4q_b p_b, p_a r) = 1$.
+\end{lemma}
+
+\begin{proof}
+Both $p_a = 24t + 5$ and $r = 6t + 1$ are odd, so
+$\gcd(4, p_a) = \gcd(4, r) = 1$. The relations $2q_b - p_a = 1$ and
+$q_b - 2r = 1$ give $\gcd(q_b, p_a) = \gcd(q_b, r) = 1$. Next,
+$p_b - p_a = 2$ with $p_a$ odd gives $\gcd(p_b, p_a) = 1$, and $p_b - 4r = 3$
+with $r = 6t + 1 \not\equiv 0 \pmod{3}$ gives $\gcd(p_b, r) = 1$. Multiplying
+yields $\gcd(4q_b p_b, p_a r) = 1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:slope}\textup{(1)}]
+Let $\ell \ge L_2(t)$ and set
+$N = \lfloor p_a\ell/q_a \rfloor = \lfloor (2 + 1/(2r))\ell \rfloor$.
+Proposition~\ref{prop:base-lb}(1) gives $f(\cL_2, \cU_\ell) \ge 2\ell + 1$.
+Since $p_a\ell = 2q_a\ell + \ell$ and $\ell \ge q_a(M + 3)$, we have
+$N \ge 2\ell + M + 2$. Suppose for contradiction that $c$ is
+$(2, \ell, N)$-avoiding; Theorem~\ref{thm:first-blue} forces $c(1) = \colR$,
+and homogeneity forces $c(2) = \colB$.
+
+\emph{Step~1 (Red progressions on both slopes).} For
+$(p, q) \in \{(p_a, q_a), (p_b, q_b)\}$ and any $j \in [1, \ell - 1]$, put
+$w_{p,q}(j) = p\lfloor (\ell - j)/q \rfloor$. Note that $w_{p,q}(j) + 1 \le N$:
+for $(p_a, q_a)$,
+$q_a(p_a\lfloor (\ell - j)/q_a \rfloor + 1) \le p_a(\ell - 1) + q_a < p_a\ell$;
+for $(p_b, q_b)$, the identity $q_a p_b = p_a q_b - 1$ gives
+$q_a(p_b u + 1) = p_a q_b u - u + q_a \le p_a\ell$ whenever
+$u = \lfloor (\ell - j)/q_b \rfloor \ge q_a$, while $u < q_a$ gives
+$p_b u + 1 < M < N$. We verify that $c(w_{p,q}(j)) = \colR$ whenever
+$3 \le j \le 5q_b(p_b r + 1)$ and $q \mid (\ell - j)$:
+\begin{itemize}
+  \item If $\ell$ is even, Lemma~\ref{lem:anchor-shift}(3) at $b = 2$ forces
+  $c(4m) = \colB$ for all $4m \le M$ (since $2\ell + M \le N$). As
+  $4jp \le 20p_b q_b(p_b r + 1) \le M$, Lemma~\ref{lem:slope-mod4}(1) forces
+  $c(w_{p,q}(j)) = \colR$.
+  \item If $\ell$ is odd, Lemma~\ref{lem:anchor-shift}(3) at $b = 2$ forces
+  $c(4m + 2) = \colB$ for all $4m + 2 \le M$. Hence for every odd $d \ge 1$
+  with $2dp \le M$ and $q \mid (\ell - d)$, we have $2dp \equiv 2 \pmod{4}$ and
+  Lemma~\ref{lem:slope-mod4}(2) forces $c(w_{p,q}(d)) = \colR$. This already
+  covers odd $j$. If $j = 2s$ is even, then since $\ell$ is odd and
+  $q \mid (\ell - j)$, necessarily $(p, q) = (p_b, q_b)$ (as $q_a = 2r$ is
+  even). Pick an odd $d_1 \in [1, 2q_b]$ with $q_b \mid (\ell - d_1)$ and set
+  $d_2 = d_1 + 4sq_b$; then $d_2$ is odd, $q_b \mid (\ell - d_2)$, and
+  $2d_2 p_b = 2d_1 p_b + 4jp_b q_b \le 4q_b p_b + 20p_b q_b^2(p_b r + 1) \le M$
+  (using $q_b \le p_a \le p_a r$). Thus
+  $c(w_{p_b,q_b}(d_1)) = c(w_{p_b,q_b}(d_2)) = \colR$ at distance $4sp_b$,
+  forcing $c(4sp_b) = c(2jp_b) = \colB$, and Lemma~\ref{lem:slope-mod4}(2) gives
+  $c(w_{p_b,q_b}(j)) = \colR$.
+\end{itemize}
+By the same argument, $c(4q_b c_{\mathrm{fix}}) = \colB$: we have
+$4q_b c_{\mathrm{fix}} \le M$, handling even $\ell$ directly; for odd $\ell$,
+write $4q_b c_{\mathrm{fix}} = 4s_0 p_a$ with $s_0 = q_b(p_b r + 2)$, take
+$d_0 = ((\ell - 1) \bmod q_a) + 1 \in [1, q_a]$ (odd since $\ell$ is odd and
+$q_a$ is even), and note that $d_0' = d_0 + 4s_0 q_a$ is odd with
+$2d_0' p_a = 2d_0 p_a + 16p_a q_b r(p_b r + 2) \le M$, forcing
+$w_{p_a,q_a}(d_0)$ and $w_{p_a,q_a}(d_0')$ both red at distance
+$4s_0 p_a = 4q_b c_{\mathrm{fix}}$.
+
+\emph{Step~2 (Simultaneous congruence alignment).} Choose
+$j_{b,0} \in [3, 2q_b + 2]$ with $q_b \mid (\ell - j_{b,0})$ and
+$j_{b,0} \not\equiv \ell \pmod{2}$ (adding $q_b$ if necessary, since $q_b$ is
+odd). Then $w_{b,0} = p_b(\ell - j_{b,0})/q_b$ is odd, so there is a unique
+sign $\varepsilon \in \{+1, -1\}$ such that $4 \mid (w_{b,0} + \varepsilon)$.
+Define
+\begin{equation}\label{eq:R0-two}
+  R_0 = 4q_b c_{\mathrm{fix}} + \varepsilon q_b + q_a, \qquad M_0 = p_a r.
+\end{equation}
+By Lemma~\ref{lem:cop-two}, there exists $u \in [0, M_0 - 1]$ satisfying
+\begin{equation}\label{eq:crt-two}
+  4q_b p_b u \equiv R_0 - p_b j_{b,0} - p_a\ell \pmod{M_0}.
+\end{equation}
+Set $j_b = j_{b,0} + 4q_b u$. Then $3 \le j_b \le 5q_b(p_b r + 1)$ and
+$q_b \mid (\ell - j_b)$. Furthermore,
+$R_0 - p_b j_b \ge 4q_b p_a(p_b r + 2) - q_b - p_b(j_{b,0} + 4q_b p_a r) \ge 3p_a$
+and, by~\eqref{eq:crt-two}, $R_0 - p_b j_b \equiv p_a\ell \pmod{p_a r}$. In
+particular $p_a \mid (R_0 - p_b j_b)$, so $j_a = (R_0 - p_b j_b)/p_a$ is an
+integer with $3 \le j_a \le 5q_b(p_b r + 1)$ and
+$p_a j_a \equiv p_a\ell \pmod{r}$, whence $r \mid (\ell - j_a)$ since
+$\gcd(p_a, r) = 1$. Modulo~$2$, $R_0$ is odd and
+$p_b j_b \equiv j_b \equiv 1 - \ell \pmod{2}$, so
+$j_a \equiv p_a j_a \equiv \ell \pmod{2}$; since $\gcd(2, r) = 1$, we deduce
+$q_a = 2r \mid (\ell - j_a)$.
+
+\emph{Step~3 (Closing the three-term decomposition).} By Step~1, both
+$w_b = w_{p_b,q_b}(j_b)$ and $w_a = w_{p_a,q_a}(j_a)$ are red, so their
+neighbors $y = w_b + \varepsilon$ and $x = w_a + 1$ in $[1, N]$ are blue (as
+$c(1) = \colR$). Since $w_{b,0} - w_b = 4p_b u \equiv 0 \pmod{4}$, we have
+$4 \mid y$; set $B = y/4 \ge 1$. Using $4q_b - p_b = p_a$,
+$q_b y = p_b(\ell - j_b) + \varepsilon q_b$,
+$q_a x = p_a(\ell - j_a) + q_a$, and $p_a j_a + p_b j_b = R_0$, we obtain
+\begin{equation}\label{eq:close-two}
+  4q_b(\ell - c_{\mathrm{fix}} - B)
+  = 4q_b\ell - 4q_b c_{\mathrm{fix}} - p_b(\ell - j_b) - \varepsilon q_b
+  = p_a(\ell - j_a) + q_a = q_a x = 2rx > 0.
+\end{equation}
+Thus $A = \ell - c_{\mathrm{fix}} - B \ge 1$ satisfies
+$c_{\mathrm{fix}} + A + B = \ell$ and $A/x = r/(2q_b)$. Hence
+$c_{\mathrm{fix}}$ copies of $1/(4q_b c_{\mathrm{fix}})$, $A$ copies of $1/x$,
+and $B$ copies of $1/y$ are all blue in $[1, N]$ and sum
+via~\eqref{eq:decomp-two} to
+$1/(4q_b) + r/(2q_b) + 1/4 = (1 + 2r + q_b)/(4q_b) = 1/2$, a contradiction.
+\end{proof}
+
+\subsection{Effective slope \texorpdfstring{$3 + 1/(12t + 7)$}{3 + 1/(12t + 7)} for \texorpdfstring{$k = 3$}{k = 3} and limit formula}\label{subsec:slope-three}
+Fix an integer $t \ge 0$ and define
+\begin{equation}\label{eq:L3-def}
+\begin{aligned}
+  r &= 12t + 7, & p_a &= 3r + 1 = 2\tilde{p}_a, & \tilde{p}_a &= 18t + 11, &
+  p_b &= 3r + 4,\\
+  q_b &= r + 1 = 2\tilde{q}_b, &
+  c_{\mathrm{fix}} &= 4p_b(\tilde{p}_a r + 2), &
+  M &= 60q_b c_{\mathrm{fix}}, &
+  L_3(t) &= r(M + 10) + 300,
+\end{aligned}
+\end{equation}
+where $\tilde{q}_b = 6t + 4$. Each of $\tilde{p}_a$, $r$, and $p_b = 36t + 25$
+is coprime to $6$; together with $3q_b - 2\tilde{p}_a = 2$, $q_b - r = 1$,
+$p_b - 2\tilde{p}_a = 3$, and $p_b - 3r = 4$, this yields
+$\gcd(18q_b p_b, \tilde{p}_a r) = 1$ and $\gcd(p_b, 18) = 1$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:slope}\textup{(2)} and~\textup{(3)}]
+Let $\ell \ge L_3(t)$ and
+$N = \lfloor p_a\ell/r \rfloor = \lfloor (3 + 1/r)\ell \rfloor \ge 3\ell + M + 6$.
+Proposition~\ref{prop:base-lb}(1) gives $f(\cL_3, \cU_\ell) \ge 3\ell + 2$, and
+for odd $\ell$ Theorem~\ref{thm:two-three}(1) gives
+$f(\cL_3, \cU_\ell) \le 3\ell + 3 < N$. Assume $\ell$ is even and $c$ is
+$(3, \ell, N)$-avoiding. Theorem~\ref{thm:first-blue} gives $c(1) = \colR$. If
+$c(2) = \colB$, the mod-$8$ argument in the proof of Theorem~\ref{thm:exact}(2)
+(which does not use $\ell \equiv 1 \pmod{5}$) produces a blue solution to
+$\cU_\ell$ via~\eqref{eq:848} inside $[1, 3\ell] \subseteq [1, N]$.
+
+Assume therefore that $c(2) = \colR$, so $c(3) = \colB$. For every integer
+$m \ge 1$ with $6m \le M$, Lemma~\ref{lem:anchor-shift}(3) at $b = 3$ with
+$3m + 3m = 3(2m)$ and $3\ell + 6m \le N$ forces $c(3m) = \colB$. Hence for
+$(p, q) \in \{(p_a, r), (p_b, q_b)\}$ and every $j \ge 2$ with $6pj \le M$ and
+$q \mid (\ell - j)$, we have $c(3pj) = \colB$, $1/3 - 1/(3p) = q/p$, and
+$w_{p,q}(j) + 4 = p(\ell - j)/q + 4 \le N$ (using $rp_b + 1 = p_a q_b$), so
+$j/(3pj) + (\ell - j)/w_{p,q}(j) = 1/3$ forces $c(w_{p,q}(j)) = \colR$.
+Moreover $9q_b c_{\mathrm{fix}} = 3(3q_b c_{\mathrm{fix}})$ satisfies
+$18q_b c_{\mathrm{fix}} < M$, so $c(9q_b c_{\mathrm{fix}}) = \colB$.
+
+Set $j_{\mathrm{init}} = ((\ell - 2) \bmod q_b) + 2 \in [2, q_b + 1]$ and,
+using $\gcd(p_b, 18) = 1$, choose $s_0 \in [0, 17]$ so that
+$j_{b,0} = j_{\mathrm{init}} + s_0 q_b$ gives
+$w_{p_b,q_b}(j_{b,0}) \equiv 15 \pmod{18}$. Using
+$\gcd(18q_b p_b, \tilde{p}_a r) = 1$, choose $u \in [0, \tilde{p}_a r - 1]$
+such that $j_b = j_{b,0} + 18q_b u$ satisfies
+\begin{equation}\label{eq:crt-three}
+  9\tilde{q}_b c_{\mathrm{fix}} + 3q_b + r - p_b j_b
+  \equiv \tilde{p}_a\ell \pmod{\tilde{p}_a r}.
+\end{equation}
+Since $9\tilde{q}_b c_{\mathrm{fix}} = 18q_b p_b(\tilde{p}_a r + 2)$ and
+$j_{b,0} \le 19q_b + 1$, the left-hand side of~\eqref{eq:crt-three} is at least
+$2\tilde{p}_a$ and divisible by $\tilde{p}_a$; letting $j_a \ge 2$ be its
+quotient by $\tilde{p}_a$, the identity $2\tilde{p}_a - 3r = 1$ implies
+$\gcd(\tilde{p}_a, r) = 1$ and hence $r \mid (\ell - j_a)$, along with
+$6p_b j_b \le M$ and $6p_a j_a \le M$. Thus $w_b = w_{p_b,q_b}(j_b)$ and
+$w_a = w_{p_a,r}(j_a)$ are both red, forcing $y = w_b + 3$ (via $1 + 2 = 3$)
+and $x = w_a + 2$ (via $1 + 1 = 2$) in $[1, N]$ to be blue. Because
+$w_b \equiv 15 \pmod{18}$, we have $18 \mid y$, so $B = 2y/9 \ge 1$ is an
+integer with $B/y = 2/9$. Using $9q_b - 2p_b = p_a$ and doubling the definition
+of $j_a$ gives $p_a j_a + 2p_b j_b = 9q_b c_{\mathrm{fix}} + 6q_b + 2r$, whence
+\begin{equation}\label{eq:close-three}
+  9q_b(\ell - c_{\mathrm{fix}} - B)
+  = 9q_b(\ell - c_{\mathrm{fix}}) - 2p_b(\ell - j_b) - 6q_b
+  = p_a(\ell - j_a) + 2r = rx > 0.
+\end{equation}
+Setting $A = \ell - c_{\mathrm{fix}} - B \ge 1$ gives
+$c_{\mathrm{fix}} + A + B = \ell$ and $A/x = r/(9q_b)$, so $c_{\mathrm{fix}}$
+copies of $1/(9q_b c_{\mathrm{fix}})$, $A$ copies of $1/x$, and $B$ copies of
+$1/y$ sum via~\eqref{eq:decomp-three} to
+$1/(9q_b) + r/(9q_b) + 2/9 = 1/9 + 2/9 = 1/3$, a contradiction. This
+establishes~\eqref{eq:slope-three}.
+
+For part~(3), fix $k \ge 2$ and $\varepsilon > 0$, and choose $t \in \N$ with
+$t > 2k/\varepsilon$, so $1/(12t + 7) < 1/(12t + 2) < \varepsilon$. For $k = 2$
+and $\ell \ge L_2(t)$, \eqref{eq:slope-two} gives
+$2 < f(\cL_2, \cU_\ell)/\ell \le 2 + 1/(12t + 2) < 2 + \varepsilon$; for
+$k = 3$ and $\ell \ge L_3(t)$, \eqref{eq:slope-three} gives
+$3 < f(\cL_3, \cU_\ell)/\ell \le 3 + 1/(12t + 7) < 3 + \varepsilon$; for
+$k \ge 4$ and $\ell \ge \max(2k^4, t + 1)$, \eqref{eq:sand-all} gives
+$k < f(\cL_k, \cU_\ell)/\ell \le k + 2k/\ell < k + \varepsilon$. Therefore
+$f(\cL_k, \cU_\ell)/\ell \to k$ as $\ell \to \infty$.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{First five parametric slope bounds and explicit thresholds $L_2(t)$
+from~\eqref{eq:L2-def} and $L_3(t)$ from~\eqref{eq:L3-def} in
+Theorem~\ref{thm:slope} (decimal ratios rounded to six decimal
+places).}\label{tab:slopes}
+\small
+\begin{tabular}{@{}cccrccr@{}}
+\toprule
+$t$ & $k = 2$ slope & Decimal & \multicolumn{1}{c}{$L_2(t)$} & $k = 3$ slope & Decimal & \multicolumn{1}{c}{$L_3(t)$} \\
+\midrule
+$0$ & $5/2$    & $2.500000$ & $60588$          & $22/7$   & $3.142857$ & $26544370$ \\
+$1$ & $29/14$  & $2.071429$ & $9261282396$     & $58/19$  & $3.052632$ & $3076450090$ \\
+$2$ & $53/26$  & $2.038462$ & $610362941964$   & $94/31$  & $3.032258$ & $33693796450$ \\
+$3$ & $77/38$  & $2.026316$ & $8238128843196$  & $130/43$ & $3.023256$ & $168918214810$ \\
+$4$ & $101/50$ & $2.020000$ & $54689403240300$ & $166/55$ & $3.018182$ & $570531562450$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:slopes} displays the first five rational slopes and explicit
+thresholds for $k = 2$ and $k = 3$.
+
+\subsection{Concluding remarks}\label{subsec:remarks}
+Two open problems emerge naturally from Theorems~\ref{thm:ge-four},
+\ref{thm:exact}, and~\ref{thm:slope}. First, whereas
+$f(\cL_k, \cU_\ell) - k\ell \in [k - 1, 2k]$ is bounded for every $k \ge 4$
+(and lies in $\{2, 3\}$ for $k = 3$ and odd $\ell \ge 23$), determining whether
+$f(\cL_2, \cU_\ell) - 2\ell$ and $f(\cL_3, \cU_{2m}) - 6m$ remain bounded as
+$\ell, m \to \infty$ remains open; for $k = 2$, parity-split sum-free sets of
+the form $\{2i + 1 : 1 \le 2i + 1 < H\} \cup \{2i : H \le i < 2H\}$ with $H$
+slightly above $\ell/2$ indicate greater sensitivity to small-divisor structure
+near $\ell$ than for $k \ge 3$. Second, in the regime $k > \ell \ge 3$, Open
+Problem~5.2 of~\cite{GaiserZavhorodko2026} remains open beyond the exclusion of
+$h \in \{\ell - 1, \ell\}$ given by Proposition~\ref{prop:gt-three} and the
+fixed-$\ell$, large-$k$ identity $f(\cL_k, \cU_\ell) = k\ell^2$ ($h = 1$)
+of~\cite[Theorem~3.3]{GaiserZavhorodko2026}.
+
+\section{Formal Verification in Lean 4}\label{sec:lean}
+
+All definitions, intermediate lemmas, and main results of this paper have been
+formalized and verified in Lean~4 using the Mathlib library in the single
+module \leandecl{Arxiv261202949.lean} (namespace \leandecl{Arxiv261202949}),
+with zero unproved goals and relying only on the standard foundational axioms
+\leandecl{propext}, \leandecl{Classical.choice}, and \leandecl{Quot.sound}.
+Two-colorings are encoded as functions $c : \N \to \mathrm{Bool}$ with
+\leandecl{false} representing red and \leandecl{true} representing blue,
+unit-fraction identities are stated over exact rational arithmetic $\Q$ with
+repetitions permitted, and $f(\cL_k, \cU_\ell)$ is defined via the natural
+number infimum $\inf\{n \ge 1 : \mathrm{Forces}(k, \ell, n)\}$.
+Table~\ref{tab:lean} records all $4$ public definitions and all $15$ exported
+theorems of \leandecl{Arxiv261202949.lean} in ascending source order.
+
+\begin{table}[ht]
+\centering
+\caption{Public definitions and exported theorems in
+\leandecl{Arxiv261202949.lean} in ascending line order.}\label{tab:lean}
+\footnotesize
+\begin{tabular}{@{}llr@{}}
+\toprule
+Declaration & Mathematical content & Line \\
+\midrule
+\leandecl{HasMonoLinear}               & Monochromatic $\cL_k$ solution in $[1, n]$ (eq.~\eqref{eq:Lk}) & \texttt{\#L31} \\
+\leandecl{HasMonoUnitFrac}             & Monochromatic $\cU_\ell$ solution in $[1, n]$ over $\Q$ (eq.~\eqref{eq:Ul}) & \texttt{\#L39} \\
+\leandecl{ForcesMono}                  & Forcing predicate $\mathrm{Forces}(k, \ell, n)$ (Section~\ref{subsec:exist}) & \texttt{\#L47} \\
+\leandecl{offDiagRado}                 & Off-diagonal Rado number $f(\cL_k, \cU_\ell)$ (Section~\ref{subsec:exist}) & \texttt{\#L53} \\
+\midrule
+\leandecl{offDiagRado\_spec}           & Least-element specification and monotonicity (Section~\ref{subsec:exist}) & \texttt{\#L92} \\
+\leandecl{exists\_forcesMono}          & Proposition~\ref{prop:exist} (existence for all $k, \ell \ge 2$) & \texttt{\#L964} \\
+\leandecl{lower\_bound\_le}            & Proposition~\ref{prop:base-lb} (lower bounds for $2 \le k \le \ell$) & \texttt{\#L1170} \\
+\leandecl{lower\_bound\_gt\_three}     & Proposition~\ref{prop:gt-three} ($f(\cL_k, \cU_\ell) \ge 3k\ell$ for $k > \ell \ge 3$) & \texttt{\#L1262} \\
+\leandecl{no\_avoiding\_first\_blue}   & Theorem~\ref{thm:first-blue} (no blue $1$ for $\ell \ge 4k^2 + 10$) & \texttt{\#L1659} \\
+\leandecl{upper\_bound\_odd\_ge\_five} & Theorem~\ref{thm:ge-four} for odd $k \ge 5$ and $\ell \ge 4k^2 + 10$ & \texttt{\#L2276} \\
+\leandecl{upper\_bound\_ge\_four}      & Theorem~\ref{thm:ge-four} for all $k \ge 4$ and $\ell \ge 2k^4$ & \texttt{\#L2306} \\
+\leandecl{upper\_bound\_three}         & Theorem~\ref{thm:two-three}(1)--(2) for $k = 3$ & \texttt{\#L2533} \\
+\leandecl{upper\_bound\_two}           & Theorem~\ref{thm:two-three}(3) for $k = 2$ and $\ell \ge 270$ & \texttt{\#L2712} \\
+\leandecl{open\_problem\_5\_1}         & Corollary~\ref{cor:op51} (resolution of Open Problem~5.1) & \texttt{\#L2721} \\
+\leandecl{exact\_rado\_of\_prime}      & Theorem~\ref{thm:exact}(1) ($f = k\ell + k$ for odd $\ell$, prime $k\ell + k - 1$) & \texttt{\#L2754} \\
+\leandecl{exact\_rado\_robertson\_schaal} & Theorem~\ref{thm:exact}(2) ($f = k\ell + k - 1$ for $\ell \equiv 1 \pmod{2k - 1}$) & \texttt{\#L2868} \\
+\leandecl{effective\_slope\_two}       & Theorem~\ref{thm:slope}(1) (rational slopes $2 + 1/(12t + 2)$) & \texttt{\#L3473} \\
+\leandecl{effective\_slope\_three}     & Theorem~\ref{thm:slope}(2) (rational slopes $3 + 1/(12t + 7)$) & \texttt{\#L4345} \\
+\leandecl{tendsto\_offDiagRado\_div}   & Theorem~\ref{thm:slope}(3) ($\lim_{\ell \to \infty} f(\cL_k, \cU_\ell)/\ell = k$) & \texttt{\#L4409} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{10}
+
+\bibitem{BrownRodl1991}
+T.~C. Brown and V.~Rodl, \emph{Monochromatic solutions to equations with unit
+  fractions}, Bull. Austral. Math. Soc. \textbf{43} (1991), no.~3, 387--392,
+  \url{https://doi.org/10.1017/S0004972700029221}.
+
+\bibitem{ErdosGraham1980}
+P.~Erdos and R.~L. Graham, \emph{Old and New Problems and Results in
+  Combinatorial Number Theory}, Monographies de l'Enseignement Mathematique,
+  vol.~28, Universite de Geneve, Geneva, 1980, MR0593542.
+
+\bibitem{Gaiser2024}
+Collier Gaiser, \emph{On Rado numbers for equations with unit fractions},
+  Discrete Math. \textbf{347} (2024), no.~11, Article 114156,
+  \url{https://doi.org/10.1016/j.disc.2024.114156}.
+
+\bibitem{GaiserRamezanpour2026}
+Collier Gaiser and M.~Ramezanpour, \emph{A sharp lower bound for some
+  reciprocal Rado numbers}, preprint (2026),
+  \url{https://arxiv.org/abs/2607.04373}.
+
+\bibitem{GaiserZavhorodko2026}
+Collier Gaiser and Mykyta Zavhorodko, \emph{Off-diagonal Rado numbers for
+  equations with unit fractions}, preprint (December~2, 2026),
+  \url{https://arxiv.org/abs/2612.02949}.
+
+\bibitem{LandmanRobertson2014}
+B.~M. Landman and A.~Robertson, \emph{Ramsey Theory on the Integers}, 2nd ed.,
+  Student Mathematical Library, vol.~73, American Mathematical Society,
+  Providence, RI, 2014, \url{https://doi.org/10.1090/stml/073}.
+
+\bibitem{Lefmann1991}
+H.~Lefmann, \emph{On partition regular systems of equations}, J. Combin. Theory
+  Ser. A \textbf{58} (1991), no.~1, 35--53,
+  \url{https://doi.org/10.1016/0097-3165(91)90072-O}.
+
+\bibitem{MyersParrish2018}
+K.~Myers and J.~Parrish, \emph{Some nonlinear Rado numbers}, Integers
+  \textbf{18B} (2018), Article A6, 1--40,
+  \url{https://math.colgate.edu/~integers/s18b6/s18b6.pdf}.
+
+\bibitem{Rado1933}
+R.~Rado, \emph{Studien zur Kombinatorik}, Math. Z. \textbf{36} (1933), no.~1,
+  424--470, \url{https://doi.org/10.1007/BF01188632}.
+
+\bibitem{RobertsonSchaal2001}
+A.~Robertson and D.~Schaal, \emph{Off-diagonal generalized Schur numbers}, Adv.
+  in Appl. Math. \textbf{26} (2001), no.~3, 252--257,
+  \url{https://doi.org/10.1006/aama.2000.0718}.
+
+\end{thebibliography}
+
+\end{document}

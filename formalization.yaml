@@ -1,0 +1,238 @@
+version: "v0.4"
+
+project:
+  name: "arxiv-2612-02949"
+  description: >-
+    Lean 4 / Mathlib formalization of the companion paper
+    paper/arxiv_2612_02949.tex resolving Open Problem 5.1 of Collier Gaiser
+    and Mykyta Zavhorodko (arXiv:2612.02949, December 2, 2026) on the
+    off-diagonal Rado numbers f(L_k, U_l) for the k-term linear equation
+    L_k : x_1 + ... + x_k = y and the l-term unit-fraction equation
+    U_l : 1/x_1 + ... + 1/x_l = 1/y over the positive integers (with
+    repetitions allowed). Proves f(L_k, U_l) <= (k + 1) * l for every k >= 2
+    and all l >= L_0(k) with explicit thresholds L_0(2) = 270, L_0(3) = 50,
+    L_0(k) = 4 * k^2 + 10 for odd k >= 5, and L_0(k) = 2 * k^4 for even
+    k >= 4; determines the exact asymptotic slope lim_{l -> infty}
+    f(L_k, U_l) / l = k for every k >= 2 with effective two-slope upper bounds
+    floor((2 + 1 / (12 t + 2)) l) for k = 2 and floor((3 + 1 / (12 t + 7)) l)
+    for k = 3; establishes the bounded-width window
+    k * l + k - 1 <= f(L_k, U_l) <= k * l + 2 * k for k >= 4 and l >= L_0(k),
+    narrowing to {k * l + k - 1, k * l + k} for odd l (including k = 3 and odd
+    l >= 23); derives two exact infinite families for every k >= 3, namely
+    f(L_k, U_l) = k * l + k when l is odd and k * l + k - 1 is prime and
+    f(L_k, U_l) = k * l + k - 1 when l = 1 (mod 2 k - 1); and proves the
+    universal lower bound f(L_k, U_l) >= 3 * k * l for all k > l >= 3.
+  authors:
+    - "Shubham Milind Phal"
+    - "Gemini (Google DeepMind)"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Shubham Milind Phal"
+
+classification:
+  arxiv: ["math.CO", "math.NT"]
+  msc2020: ["05D10", "11B75", "11D68"]
+
+sources:
+  - title: "Exact Asymptotic Slopes and Sharp Bounds for Linear-Reciprocal Off-Diagonal Rado Numbers"
+    authors:
+      - "Shubham Milind Phal"
+      - "Gemini (Google DeepMind)"
+    type: "original-proof"
+    location: "paper/arxiv_2612_02949.tex"
+    relationship: "other"
+    note: "Complete affirmative resolution of Open Problem 5.1 of Collier Gaiser and Mykyta Zavhorodko (arXiv:2612.02949), exact asymptotic slope lim_{l -> infty} f(L_k, U_l) / l = k for all k >= 2, bounded-width additive windows for k >= 4 and odd-l k = 3, two exact infinite evaluation families for every k >= 3, effective coupled two-slope bounds for k in {2, 3}, and the universal lower bound f(L_k, U_l) >= 3 k l for all k > l >= 3, formalized in Lean 4 with companion AMS paper (paper/arxiv_2612_02949.tex, paper/arxiv_2612_02949.pdf)."
+    license: "Apache-2.0"
+    author_endorsement: "participated"
+  - title: "Off-diagonal Rado numbers for equations with unit fractions"
+    authors:
+      - "Collier Gaiser"
+      - "Mykyta Zavhorodko"
+    id: "https://arxiv.org/abs/2612.02949"
+    type: "preprint"
+    location: "arXiv:2612.02949, https://arxiv.org/abs/2612.02949 (December 2, 2026)"
+    relationship: "background"
+    note: "Defines the mixed linear-reciprocal off-diagonal Rado numbers f(L_k, U_l), proves unconditional existence (Theorem 2.6), baseline lower bounds including prime obstructions (Theorem 4.1 and Remark 4.2), and linear upper bounds 4 l, 9 l, and 3 k l (Corollary 4.3 and Theorem 4.4), and poses Open Problems 5.1 and 5.2 in Section 5."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Off-diagonal generalized Schur numbers"
+    authors:
+      - "A. Robertson"
+      - "D. Schaal"
+    id: "https://doi.org/10.1006/aama.2000.0718"
+    type: "paper"
+    location: "Adv. in Appl. Math. 26 (2001), no. 3, 252-257, https://doi.org/10.1006/aama.2000.0718"
+    relationship: "background"
+    note: "Establishes f(L_k, L_l) = k l + k - 1 for all 3 <= k <= l, matching our exact linear-reciprocal evaluation f(L_k, U_l) = k l + k - 1 for every k >= 3 and all sufficiently large l = 1 (mod 2 k - 1)."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+status:
+  completeness: "complete"
+  scope_summary: >-
+    Complete axiom-clean Lean 4 formalization of all 15 exported theorems and
+    4 tactic-free public definitions in namespace Arxiv261202949: minimality
+    specification and monotonicity of offDiagRado; unconditional existence of
+    f(L_k, U_l) for all k, l >= 2; baseline lower bounds k l + k - 1,
+    prime-case lower bounds k l + k and 2 l + 3, and the universal lower bound
+    3 k l for all k > l >= 3; universal elimination of c(1) = true on
+    [1, k l] for k >= 2 and l >= 4 k^2 + 10; sharp additive windows
+    [k l + k - 1, k l + 2 k] and odd-l windows {k l + k - 1, k l + k} for odd
+    k >= 5 (l >= 4 k^2 + 10) and all k >= 4 (l >= 2 k^4); low-threshold upper
+    bounds for k = 3 (odd l >= 23 and all l >= 50) and k = 2 (l >= 270);
+    affirmative resolution of Open Problem 5.1 for all k >= 2; exact
+    evaluations f(L_k, U_l) = k l + k (odd l with k l + k - 1 prime) and
+    f(L_k, U_l) = k l + k - 1 (l = 1 mod 2 k - 1) for all k >= 3; effective
+    rational slope bounds for k = 2 and k = 3 for all t >= 0; and exact
+    asymptotic slope lim_{l -> infty} f(L_k, U_l) / l = k for every k >= 2.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini"
+      framework: "Google DeepMind multi-agent proving harness"
+      tool_setup: >-
+        Gemini multi-agent system performing proof construction, Lean 4
+        formalization against Mathlib, kernel and axiom verification,
+        comparator checking, and AMS paper preparation.
+      scope: >-
+        Affirmative resolution of Open Problem 5.1 of arXiv:2612.02949, proofs
+        of exact asymptotic slopes, bounded-width additive windows, exact
+        infinite evaluation families, coupled two-slope upper bounds for
+        k in {2, 3}, and the universal 3 k l lower bound for k > l >= 3,
+        Lean 4 formalization in Arxiv261202949.lean, and companion exposition
+        paper/arxiv_2612_02949.tex.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Shubham Milind Phal"
+  notes: >-
+    Verified all 4 public definitions and 15 exported theorem statements
+    against Open Problem 5.1 and Sections 2-5 of arXiv:2612.02949,
+    independently verified all 154 entries of Tables 1-4 and all modular
+    two-slope Egyptian alignments in Python, checked zero-sorry and
+    standard-axiom-only compilation under mathlibStandardSet linters, verified
+    Challenge.lean against Solution.lean with comparator, and checked
+    alignment with paper/arxiv_2612_02949.tex.
+
+dependencies:
+  lean: "leanprover/lean4:v4.35.0-rc2"
+  mathlib: "v4.35.0-rc2"
+
+entrypoints:
+  - path: "Arxiv261202949.lean"
+    description: >-
+      Self-contained definitions and proofs resolving Open Problem 5.1 of
+      Collier Gaiser and Mykyta Zavhorodko (arXiv:2612.02949) and establishing
+      exact asymptotic slopes, bounded-width windows, exact infinite families,
+      and supercritical lower bounds for the off-diagonal Rado numbers
+      f(L_k, U_l).
+  - path: "Challenge.lean"
+    description: >-
+      Statement-only challenge module containing all 4 tactic-free public
+      definitions and 15 exported theorem signatures for comparator
+      verification.
+  - path: "Solution.lean"
+    description: >-
+      Solution entrypoint re-exporting Arxiv261202949 for comparator
+      verification.
+
+alignment:
+  fidelity: "exact"
+  definitions:
+    - lean: "Arxiv261202949.HasMonoLinear"
+      source: "Section 1.1, eq. (1.1), and Section 2.1 of paper/arxiv_2612_02949.tex; Section 1 of arXiv:2612.02949"
+      note: "Monochromatic solution of color col in {1, ..., n} to the k-term homogeneous linear equation L_k : sum_{i=1}^k x_i = y with repetitions allowed."
+    - lean: "Arxiv261202949.HasMonoUnitFrac"
+      source: "Section 1.1, eq. (1.2), and Section 2.1 of paper/arxiv_2612_02949.tex; Section 1 of arXiv:2612.02949"
+      note: "Monochromatic solution of color col in {1, ..., n} to the l-term unit-fraction equation U_l : sum_{i=1}^l 1 / x_i = 1 / y over exact rational arithmetic with repetitions allowed."
+    - lean: "Arxiv261202949.ForcesMono"
+      source: "Section 2.1 of paper/arxiv_2612_02949.tex; Section 1 of arXiv:2612.02949"
+      note: "Forcing predicate stating that every two-coloring c : Nat -> Bool yields a red (false) solution to L_k or a blue (true) solution to U_l in {1, ..., n}."
+    - lean: "Arxiv261202949.offDiagRado"
+      source: "Section 1.1 and Section 2.1 of paper/arxiv_2612_02949.tex; Section 1 of arXiv:2612.02949"
+      note: "Off-diagonal Rado number f(L_k, U_l), defined as sInf {n : Nat | 1 <= n and ForcesMono k l n}."
+  statements:
+    - lean: "Arxiv261202949.offDiagRado_spec"
+      kind: "lemma"
+      source: "Section 2.1 of paper/arxiv_2612_02949.tex"
+      fidelity: "exact"
+      note: "Positivity, forcing property, and least-element characterization of offDiagRado k l when a forcing n >= 1 exists, together with monotonicity of ForcesMono."
+    - lean: "Arxiv261202949.exists_forcesMono"
+      kind: "proposition"
+      source: "Proposition 2.1 of paper/arxiv_2612_02949.tex; Theorem 2.6 of arXiv:2612.02949"
+      fidelity: "exact"
+      note: "Unconditional existence of a forcing n >= 1 with ForcesMono k l n for all k >= 2 and l >= 2."
+    - lean: "Arxiv261202949.lower_bound_le"
+      kind: "proposition"
+      source: "Proposition 2.2 of paper/arxiv_2612_02949.tex; Theorem 4.1 and Remark 4.2 of arXiv:2612.02949"
+      fidelity: "exact"
+      note: "For all 2 <= k <= l, f(L_k, U_l) >= k l + k - 1, strengthened to k l + k if k l + k - 1 is prime and to 2 l + 3 if k = 2 and 2 l + 1 is prime."
+    - lean: "Arxiv261202949.lower_bound_gt_three"
+      kind: "proposition"
+      source: "Proposition 1.7 of paper/arxiv_2612_02949.tex"
+      fidelity: "exact"
+      note: "Universal supercritical lower bound f(L_k, U_l) >= 3 k l for all integers k > l >= 3, excluding h in {l - 1, l} in Open Problem 5.2 of arXiv:2612.02949."
+    - lean: "Arxiv261202949.no_avoiding_first_blue"
+      kind: "theorem"
+      source: "Theorem 1.1 of paper/arxiv_2612_02949.tex"
+      fidelity: "exact"
+      note: "For all k >= 2 and l >= 4 k^2 + 10, every two-coloring of {1, ..., k l} with c(1) = true contains a red solution to L_k or a blue solution to U_l."
+    - lean: "Arxiv261202949.upper_bound_odd_ge_five"
+      kind: "theorem"
+      source: "Theorem 1.2 (odd k >= 5) of paper/arxiv_2612_02949.tex"
+      fidelity: "exact"
+      note: "For odd k >= 5 and l >= 4 k^2 + 10, k l + k - 1 <= f(L_k, U_l) <= k l + 2 k, and f(L_k, U_l) <= k l + k whenever l is odd."
+    - lean: "Arxiv261202949.upper_bound_ge_four"
+      kind: "theorem"
+      source: "Theorem 1.2 (all k >= 4) of paper/arxiv_2612_02949.tex"
+      fidelity: "exact"
+      note: "For all k >= 4 and l >= 2 k^4, k l + k - 1 <= f(L_k, U_l) <= k l + 2 k, and f(L_k, U_l) <= k l + k whenever l is odd."
+    - lean: "Arxiv261202949.upper_bound_three"
+      kind: "theorem"
+      source: "Theorem 1.3(1)-(2) of paper/arxiv_2612_02949.tex"
+      fidelity: "exact"
+      note: "For k = 3, f(L_3, U_l) in {3 l + 2, 3 l + 3} for every odd l >= 23, and 3 l + 2 <= f(L_3, U_l) <= 4 l - 2 for every l >= 50."
+    - lean: "Arxiv261202949.upper_bound_two"
+      kind: "theorem"
+      source: "Theorem 1.3(3) of paper/arxiv_2612_02949.tex"
+      fidelity: "exact"
+      note: "For every l >= 270, 2 l + 1 <= f(L_2, U_l) <= 3 l - 1."
+    - lean: "Arxiv261202949.open_problem_5_1"
+      kind: "corollary"
+      source: "Corollary 1.4 of paper/arxiv_2612_02949.tex; Open Problem 5.1 of arXiv:2612.02949"
+      fidelity: "exact"
+      note: "Complete affirmative resolution of Open Problem 5.1: for every k >= 2, there exists L >= 2 such that for all l >= L, f(L_k, U_l) exists and satisfies f(L_k, U_l) <= (k + 1) l."
+    - lean: "Arxiv261202949.exact_rado_of_prime"
+      kind: "theorem"
+      source: "Theorem 1.5(1) of paper/arxiv_2612_02949.tex"
+      fidelity: "exact"
+      note: "Exact prime-obstruction evaluation f(L_k, U_l) = k l + k for every k >= 3 and odd l above the stated threshold whenever k l + k - 1 is prime."
+    - lean: "Arxiv261202949.exact_rado_robertson_schaal"
+      kind: "theorem"
+      source: "Theorem 1.5(2) of paper/arxiv_2612_02949.tex"
+      fidelity: "exact"
+      note: "Exact Robertson-Schaal coincidence f(L_k, U_l) = k l + k - 1 for every k >= 3 and every l above the stated threshold satisfying l = 1 (mod 2 k - 1)."
+    - lean: "Arxiv261202949.effective_slope_two"
+      kind: "theorem"
+      source: "Theorem 1.6(1) of paper/arxiv_2612_02949.tex"
+      fidelity: "exact"
+      note: "For every t >= 0, there exists L >= 2 such that for all l >= L, 2 l + 1 <= f(L_2, U_l) <= floor(((4 (6 t + 1) + 1) l) / (2 (6 t + 1)))."
+    - lean: "Arxiv261202949.effective_slope_three"
+      kind: "theorem"
+      source: "Theorem 1.6(2) of paper/arxiv_2612_02949.tex"
+      fidelity: "exact"
+      note: "For every t >= 0, there exists L >= 2 such that for all l >= L, 3 l + 2 <= f(L_3, U_l) <= floor(((3 (12 t + 7) + 1) l) / (12 t + 7))."
+    - lean: "Arxiv261202949.tendsto_offDiagRado_div"
+      kind: "theorem"
+      source: "Theorem 1.6(3) of paper/arxiv_2612_02949.tex"
+      fidelity: "exact"
+      note: "Exact asymptotic slope lim_{l -> infty} f(L_k, U_l) / l = k for every integer k >= 2."

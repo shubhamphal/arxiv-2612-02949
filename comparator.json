@@ -1,0 +1,27 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Arxiv261202949.offDiagRado_spec",
+    "Arxiv261202949.exists_forcesMono",
+    "Arxiv261202949.lower_bound_le",
+    "Arxiv261202949.lower_bound_gt_three",
+    "Arxiv261202949.no_avoiding_first_blue",
+    "Arxiv261202949.upper_bound_odd_ge_five",
+    "Arxiv261202949.upper_bound_ge_four",
+    "Arxiv261202949.upper_bound_three",
+    "Arxiv261202949.upper_bound_two",
+    "Arxiv261202949.open_problem_5_1",
+    "Arxiv261202949.exact_rado_of_prime",
+    "Arxiv261202949.exact_rado_robertson_schaal",
+    "Arxiv261202949.effective_slope_two",
+    "Arxiv261202949.effective_slope_three",
+    "Arxiv261202949.tendsto_offDiagRado_div"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
